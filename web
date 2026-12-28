@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlala - Book a Table</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#fff8f0;color:#222}
+header{background:#111;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:38px}
+header p{color:#ffb74d}
+.wrap{max-width:800px;margin:auto;padding:16px}
+input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0001}
+.tag{display:inline-block;background:#ffe0b2;padding:5px 10px;border-radius:999px;font-size:13px}
+button{width:100%;background:#e65100;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+.hidden{display:none}
+#deposit{background:#fff3e0;padding:13px;border-radius:12px;font-weight:bold}
+.themed{border-radius:20px;padding:0;overflow:hidden;border:3px solid var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.themed .t-top{background:var(--top);color:white;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.themed .t-top span:last-child{background:var(--accent);color:var(--btnText);padding:4px 10px;border-radius:999px}
+.themed .t-hero{width:100%;height:220px;object-fit:cover;display:block;background:#ddd}
+.themed .t-body{padding:16px 18px 18px;background:var(--bg);color:var(--text)}
+.themed .t-logo{font-size:32px;font-weight:900;letter-spacing:.5px;line-height:1.05;margin:6px 0 4px;text-transform:uppercase}
+.themed .t-logo i{color:var(--accent);font-style:normal}
+.themed .t-sub{color:var(--accent);font-weight:bold;margin:0 0 10px}
+.themed .t-slogan{background:white;color:#222;border-left:6px solid var(--top);padding:10px 12px;border-radius:10px;font-weight:bold;margin:12px 0}
+.themed .t-tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.themed .t-tags span{background:white;color:#222;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:bold}
+.themed button{background:var(--accent);color:var(--btnText)}
+.themed .t-link{color:var(--accent);font-size:13px}
+.gallery{display:flex;gap:8px;margin:12px 0}
+.gallery img{width:33.33%;height:90px;object-fit:cover;border-radius:10px;border:2px solid white}
+.italian-strip{height:10px;background:linear-gradient(90deg,#008c45 0 33%,#ffffff 33% 66%,#cd212a 66% 100%)}
+.noshow{background:#ffe0b2;border-left:6px solid #e65100;padding:12px;border-radius:10px;font-size:14px;line-height:1.5;margin:10px 0}
+.confirmbox{background:#e8f5e9;border-left:6px solid #2e7d32;padding:12px;border-radius:10px;font-size:14px;line-height:1.5;margin:10px 0}
+.confirmcheck{display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid #ddd;padding:12px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.4}
+.confirmcheck input{width:20px;height:20px;margin:2px 0 0}
+ #authCard{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0001}
+#authCard h2{margin:0 0 6px}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+.secondary{background:#eee!important;color:#222!important}
+#holiday{display:none;padding:16px;border-radius:18px;margin:14px 0;text-align:center;font-weight:bold;font-size:18px}
+body[data-theme="young"]{background:#0f0f14;color:#fff}
+body[data-theme="young"] header{background:linear-gradient(135deg,#ff2e88,#7c3aed)}
+body[data-theme="young"] .card,body[data-theme="young"] #authCard{background:#1b1b24;color:#fff}
+body[data-theme="classic"]{background:#f3e9d2;color:#3b2a1a;font-family:Georgia,serif}
+body[data-theme="classic"] header{background:#4a2c17}
+body[data-theme="classic"] header p{color:#e8c87a}
+body[data-theme="easy"]{background:#fff;color:#000;font-size:20px}
+body[data-theme="easy"] input,body[data-theme="easy"] select{font-size:20px;padding:18px}
+body[data-theme="easy"] button{font-size:21px;padding:20px}
+body[data-theme="easy"] header{background:#003366}
+#dash{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0001}
+body[data-theme="young"] #dash{background:#1b1b24;color:#fff}
+.roles{display:flex;gap:8px;margin:10px 0}
+.roles button{flex:1;background:#eee;color:#222}
+.roles button.active{background:#e63946;color:white}
+.booking{border:1px solid #ddd;border-radius:14px;padding:12px;margin:10px 0}
+.booking button{width:auto;padding:10px 14px;margin:6px 6px 0 0;font-size:15px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:#ffe8a3;color:#222;font-size:13px;font-weight:bold}
+.stats{display:flex;gap:8px}
+.stat{flex:1;background:#f4f4f4;color:#222;border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:26px;display:block}
+</style>
+</head>
+<body>
+<header>
+<h1>🍽 Hlala</h1>
+<p>Book a table at local spots Dineplan forgot</p>
+</header>
+
+<div class="wrap">
+ <div id="holiday"></div>
+
+<div id="authCard">
+  <div id="loggedOut">
+    <h2>👋 Join Hlala</h2>
+    <p>Save your details, get birthday treats, book faster. Or just scroll and book as a guest.</p>
+    <input id="suName" placeholder="Your name">
+    <input id="suPhone" placeholder="WhatsApp number e.g. 0821234567">
+    <input id="suEmail" type="email" placeholder="Email">
+    <label>Your date of birth</label>
+    <input id="suDob" type="date">
+    <input id="suPass" type="password" placeholder="Create password (prototype only, don't use your real one)">
+    <div class="row">
+      <button onclick="signup()">Sign up</button>
+      <button class="secondary" onclick="login()">Log in</button>
+    </div>
+    <p id="authMsg"></p>
+  </div>
+  <div id="loggedIn" class="hidden">
+    <h2 id="welcome"></h2>
+    <p id="themeInfo"></p>
+    <label>App style</label>
+    <select id="themePick" onchange="setTheme(this.value)">
+      <option value="young">Modern / Aesthetic</option>
+      <option value="normal">Normal</option>
+      <option value="classic">Classic Vintage</option>
+      <option value="easy">Easy Read (big text)</option>
+    </select>
+    <div class="row" style="margin-top:8px">
+      <button class="secondary" onclick="previewHoliday('christmas')">🎄 Test Christmas</button>
+      <button class="secondary" onclick="previewHoliday('valentines')">❤️ Test Valentine's</button>
+    </div>
+    <button class="secondary" style="margin-top:8px" onclick="logout()">Log out</button>
+  </div>
+</div>
+<div id="dash">
+  <h2>📊 Dashboard</h2>
+  <p>Prototype switcher. In the real app, your login decides this automatically.</p>
+  <div class="roles">
+    <button id="role-customer" onclick="setRole('customer')">👤 Customer</button>
+    <button id="role-restaurant" onclick="setRole('restaurant')">🍽️ Restaurant</button>
+    <button id="role-developer" onclick="setRole('developer')">🛠️ Developer (Me)</button>
+  </div>
+  <select id="dashRestaurant" class="hidden" onchange="renderDash()"></select>
+  <div id="dashContent"></div>
+</div>
+<input id="search" placeholder="Search restaurant or area, e.g. Sebokeng" oninput="render()">
+<div id="list"></div>
+
+<div id="booking" class="card hidden">
+<h2 id="bookTitle"></h2>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Your WhatsApp number">
+<label>Date</label>
+<input id="date" type="date">
+<label>Time</label>
+<input id="time" type="time">
+<label>How many people?</label>
+<select id="people" onchange="updateDeposit()">
+<option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>8</option>
+<option>10</option><option>12</option><option>15</option><option>20</option>
+</select>
+<p id="deposit"></p>
+
+<div class="confirmbox">
+<b>✅ Confirm 1 Hour Before:</b><br>
+- The restaurant will message you <b>1 hour before</b> your booking.<br>
+- Reply <b>YES</b> = you are still coming, table is locked for you.<br>
+- Reply <b>LATE</b> = you are running late, table held up to <b>30 minutes</b> after your booking time.<br>
+- Reply <b>CANCEL</b> = booking cancelled, deposit refunded.<br>
+-<b>No reply = table is released</b> to walk-in customers, but your<b>deposit is refunded</b>.<br>
+- ⚠️ if you reply <b>YES</b> and then don't show up, your <b>deposit is lost</b> - the restaurant kept the table for you.
+</div>
+ 
+<div class="noshow">
+<b>⚠️ No-Show Protection for the Restaurant:</b><br>
+ - Replied <b>YES</b>: table held for <b>20 minutes</b> after your booking time.<br>
+ - Replied <b>LATE</b>: table held for <b>30 minutes</b> after your booking time.<br>
+ - If you confirmed YES and don't arrive, your deposit is <b>lost</b>
+ - the restaurant keeps it for the lost table.<br>
+ - if you cancel or don't reply to the 1-hour message, your deposit is<b>refunded</b>.<br>
+ - if you arrive on time, your deposit comes off your bill.
+</div>
+
+<label class="confirmcheck">
+<input type="checkbox" id="confirmAgree">
+<span> I understand: 1 hour before I must reply <b>YES</b> (coming), <b>LATE</b> (running late) or <b>CANCEL</b>. No reply = table released, deposit refunded. if I reply YES and don't show up, my deposit is lost.</span>
+</label>
+
+<button id="bookBtn" onclick="book()">Request booking on WhatsApp</button>
+<p id="msg"></p>
+</div>
+</div>
+
+<script>
+const restaurants = [
+ {
+  name:"Panarottis Vaal Mall", area:"Vanderbijlpark", type:"Italian • Pizza • Pasta • Family",
+  address:"Shop 36, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911", phone:"+27169312009", whatsapp:null, lat:-26.70904232, lng:27.82346539,
+  theme:{bg:"#fdf6e9",text:"#222",top:"#0b3d2e",accent:"#cd212a",btnText:"white",badge:"Since 1990 • Big On Family",slogan:"BIG ON FAMILY, BIG ON PIZZA — prepared the same way they do in Italy, with freshest ingredients, Mediterranean flair & loads of passion.",tags:"🍕 Wood-Fired Pizza|🍝 Pasta Amore|🥗 Mediterranean|👨‍👩‍👧 Famiglia",img:"https://www.panarottis.com/_ipx/w_3072&f_png/img/home/pasta.png",site:"https://www.panarottis.com/za/",gallery:["https://spurcorporation.com/wp-content/uploads/2023/03/15617P-Spur-Corp-Website-Images-FA3.jpg","https://www.panarottis.com/_ipx/w_2048&f_png/img/home/home_pasta.png","https://www.panarottis.com/_ipx/w_3072&f_png/img/home/pasta.png"]}
+ },
+ {
+  name:"Amigo Spur", area:"Vanderbijlpark", type:"Steakhouse • Family • Ribs",
+  address:"Shop 34, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911", phone:"+27169311946", whatsapp:null, lat:-26.70969343, lng:27.82296104,
+  theme:{bg:"#2b1a12",text:"#fff8ec",top:"#c1272d",accent:"#ffc72c",btnText:"#2b1a12",badge:"Since 1967 • Family Favourite",slogan:"Every Occasion Deserves a Spur Celebration!",tags:"🥩 Steak|🍖 Ribs|🍔 Burgers|👨‍👩‍👧 Family",img:"https://res.cloudinary.com/spur-group/image/upload/f_auto,fl_lossy/f_webp/q_auto/uploads/images/categories/01K319FKHVPNTQME7P54M0CCX6.jpg",site:"https://www.spursteakranches.com/za/"}
+ },
+ {
+  name:"RocoMamas Vaal Mall", area:"Vanderbijlpark", type:"Burgers • Ribs • Milkshakes",
+  address:"Shop 33, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911", phone:"+27104936062", whatsapp:null, lat:-26.70904938, lng:27.82399948,
+  theme:{bg:"#111111",text:"#ffffff",top:"#ff6b00",accent:"#ff6b00",btnText:"white",badge:"Smashburger • Ribs • Wings",slogan:"Custom-built smashburgers, ribs & wings — made your way.",tags:"🍔 Smashburger|🍖 Ribs|🍗 Wings|🥤 Milkshakes",img:"https://www.mallguide.co.za/uploadimages/mall_197/_RDF7942_20190123133621_large.jpg",site:"https://rocomamas.co.za/"}
+ },
+ {
+  name:"Francos", area:"Vanderbijlpark", type:"Italian • Pizza • Pasta • Steak",
+  address:"Frikkie Meyer Blvd, Vanderbijlpark, 1911", phone:"+27729670295", whatsapp:"27729670295", lat:-26.73365776, lng:27.83717562,
+  theme:{bg:"#fdf6e9",text:"#222",top:"#1b5e20",accent:"#c62828",btnText:"white",badge:"Italian • Family • Cocktails",slogan:"Authentic Italian pizza & pasta in Vanderbijlpark.",tags:"🍕 Pizza|🍝 Pasta|🥩 Steak|🍹 Cocktails",img:"https://francos.co.za/images/hawaiian.jpeg",site:"https://francos.co.za/"}
+ },
+ {
+  name:"Mozambik Emerald Casino", area:"Vanderbijlpark", type:"Mozambican • Peri-Peri Chicken • Seafood",
+  address:"777 Frikkie Meyer Blvd, Emerald Casino, Vanderbijlpark, 1900", phone:"+27711765111", whatsapp:"27711765111", lat:-26.74297531, lng:27.85788884,
+  theme:{bg:"#fff3e0",text:"#222",top:"#e65100",accent:"#ff9800",btnText:"white",badge:"Peri-Peri • Seafood • Casino",slogan:"Flame-grilled peri-peri chicken & seafood, Mozambican flavour.",tags:"🌶️ Peri-Peri|🍗 Chicken|🦐 Prawns|🐟 Seafood",img:"https://i0.wp.com/lovecoincidentally.co.za/wp-content/uploads/2022/05/IMG_20220522_055134209_processed-scaled.jpg?fit=768%2C1024&ssl=1",site:"https://mozambik.co.za/"}
+ },
+ {
+  name:"The Iron Restaurant", area:"Vanderbijlpark", type:"Fine Dining • Family • Golf Course",
+  address:"Emfuleni Golf Course, 1 Cherry St, Vanderbijlpark, 1911", phone:"+27639508882", whatsapp:"27639508882", lat:-26.74538446, lng:27.84017023,
+  theme:{bg:"#1f2937",text:"#f8fafc",top:"#111827",accent:"#d4af37",btnText:"#111827",badge:"Fine Dining • Golf Views",slogan:"Elegant dining overlooking Emfuleni Golf Course.",tags:"🍽️ Fine Dining|⛳ Golf Views|👨‍👩‍👧 Family|🌅 Terrace",img:"https://theironrestaurant.co.za/wp-content/uploads/2023/09/19th-Iron-7.jpg",site:"https://theironrestaurant.co.za/"}
+ },
+ {
+  name:"Ocean Basket Vanderbijlpark", area:"Vanderbijlpark", type:"Seafood • Sushi • Fish & Chips",
+  address:"Shop 25, Riverside Boulevard, Frikkie Meyer Blvd, Vanderbijlpark, 1911", phone:"+27169323149", whatsapp:null, lat:-26.73412823, lng:27.84013525,
+  theme:{bg:"#eaf4ff",text:"#0a2540",top:"#003366",accent:"#0099cc",btnText:"white",badge:"Seafood • Sushi • Mediterranean",slogan:"Fresh seafood, sushi & Mediterranean flavour by the Vaal.",tags:"🐟 Fish|🦐 Prawns|🍣 Sushi|🍟 Fish & Chips",img:"https://southafricanfoodmenu.co.za/wp-content/uploads/2026/08/image-143.png",site:"https://www.oceanbasket.co.za/"}
+ },
+ {
+  name:"Mugg & Bean Vaal Mall", area:"Vanderbijlpark", type:"Coffee • Breakfast • Cakes",
+  address:"Shop 127, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911", phone:"+27169815150", whatsapp:null, lat:-26.71075954, lng:27.82162784,
+  theme:{bg:"#f1f8e9",text:"#222",top:"#00573f",accent:"#8d6e63",btnText:"white",badge:"Coffee • Breakfast • Bottomless",slogan:"Famous Brands coffee, bottomless drinks & all-day breakfast.",tags:"☕ Coffee|🥐 Breakfast|🍰 Cakes|🥤 Bottomless",img:"https://apos-alt-muggandbean-prod.s3.af-south-1.amazonaws.com/attachments/gdcoht5w01mkpfd9h60qvty2-sd.full.jpg",site:"https://www.muggandbean.co.za/"}
+ },
+ {
+  name:"GRUBhouse Vaal Mall", area:"Vanderbijlpark", type:"Diner • Burgers • Grill",
+  address:"Shop U3, Vaal Mall, Cnr Barrage Road, Rossini Blvd, Vanderbijlpark, 1911", phone:"+27798856481", whatsapp:"27798856481", lat:-26.70956254, lng:27.82202194,
+  theme:{bg:"#111111",text:"#ffffff",top:"#c62828",accent:"#ff1744",btnText:"white",badge:"Retro Diner • Burgers • Grill",slogan:"Retro American diner — burgers, wings, milkshakes & cocktails.",tags:"🍔 Burgers|🍗 Wings|🥤 Milkshakes|🍹 Cocktails",img:"https://www.grubhouse.co.za/images/locations/vaal-mall.png",site:"https://www.grubhouse.co.za/"}
+ },
+ {
+  name:"John Dory's Vaal Mall", area:"Vanderbijlpark", type:"Seafood • Sushi • Fish",
+  address:"Shop 37, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911", phone:"+27169815196", whatsapp:null, lat:-26.70928275, lng:27.82317356,
+  theme:{bg:"#eef2ff",text:"#0a2540",top:"#0d47a1",accent:"#00acc1",btnText:"white",badge:"Fish • Grill • Sushi",slogan:"Fish, grill & sushi — fresh, sustainable seafood.",tags:"🐟 Fish|🍣 Sushi|🦐 Prawns|🦪 Oysters",img:"https://images.myguide-cdn.com/durban/companies/john-dorys-wilsons-wharf/large/john-dorys-wilsons-wharf-0-8320440.jpg",site:"https://www.johndorys.co.za/"}
+ }
+];
+let selected = null;
+
+function render(){
+  const q = document.getElementById("search").value.toLowerCase();
+  document.getElementById("list").innerHTML = restaurants
+    .filter(r => (r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q))
+    .map((r) => {
+      const t = r.theme;
+      const tags = t.tags.split("|").map(x=>`<span>${x}</span>`).join("");
+      const gallery = t.gallery ? `<div class="gallery">${t.gallery.map(g=>`<img src="${g}" alt="${r.name} photo" loading="lazy">`).join("")}</div>` : "";
+      const strip = r.name.includes("Panarottis") ? `<div class="italian-strip"></div>` : "";
+      return `
+      <div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.top};--accent:${t.accent};--btnText:${t.btnText}">
+        <div class="t-top"><span>${r.name}</span><span>★ ${t.badge}</span></div>
+        ${strip}
+        <img class="t-hero" src="${t.img}" alt="${r.name} photo" loading="lazy">
+        <div class="t-body">
+          <div class="t-logo">${r.name.split(" ")[0]} <i>${r.name.split(" ").slice(1).join(" ")}</i></div>
+          <p class="t-sub">${r.type} • ${r.area}</p>
+          <div class="t-slogan">${t.slogan}</div>
+          ${gallery}
+          <p>📍 ${r.address}</p>
+          <p>📞 ${r.phone} • 📍 ${r.lat}, ${r.lng}</p>
+          <div class="t-tags">${tags}</div>
+          <button onclick="choose(${restaurants.indexOf(r)})">Book a table at ${r.name}</button>
+          <p style="text-align:center;margin:10px 0 0"><a class="t-link" href="${t.site}" target="_blank">View on official site →</a></p>
+        </div>
+      </div>`;
+    }).join("");
+}
+function choose(i){
+  selected = restaurants[i];
+  document.getElementById("booking").classList.remove("hidden");
+  document.getElementById("bookTitle").textContent = "Book at " + selected.name;
+  document.getElementById("bookBtn").textContent = selected.whatsapp ? "Request booking on WhatsApp" : "Call restaurant to book";
+  document.getElementById("msg").textContent = selected.whatsapp ? "" : "This restaurant uses a landline (" + selected.phone + "), so WhatsApp is not available. Tap to call.";
+  document.getElementById("confirmAgree").checked = false;
+  updateDeposit();
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+// KEPT: R250 / R100 - NOT 20%
+function depositAmount(){
+  const p = Number(document.getElementById("people").value);
+  if(p >= 10) return 250;
+  if(p >= 5) return 100;
+  return 0;
+}
+function updateDeposit(){
+  const d = depositAmount();
+  document.getElementById("deposit").textContent = d === 0
+    ? "No deposit needed for this table size."
+    : "Deposit to confirm: R" + d + " (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";
+}
+function book(){
+  const name = document.getElementById("name").value.trim();
+  const myPhone = document.getElementById("phone").value.trim();
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const people = document.getElementById("people").value;
+  if(!name || !date || !time){
+    document.getElementById("msg").textContent = "Please fill in your name, date and time.";
+    return;
+  }
+  // NEW: Must agree to 1-hour confirm rule
+  if(!document.getElementById("confirmAgree").checked){
+    document.getElementById("msg").textContent = "Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";
+    return;
+  }
+  const text = `Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala`;
+  if(selected.whatsapp){
+    window.open(`https://wa.me/${selected.whatsapp}?text=${text}`, "_blank");
+  } else {
+    window.location.href = `tel:${selected.phone}`;
+  }
+}
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+ function ageFrom(dob){
+  const t=new Date(), b=new Date(dob);
+  let a=t.getFullYear()-b.getFullYear();
+  if(t < new Date(t.getFullYear(),b.getMonth(),b.getDate())) a--;
+  return a;
+}
+function suggestedTheme(age){
+  if(age>=55) return "easy";
+  if(age>=35) return "normal";
+  return "young";
+}
+function setTheme(theme){
+  document.body.dataset.theme=theme;
+ let currentRole="customer";
+function getBookings(){return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}
+function saveBooking(){
+  const b={
+    id:Date.now(),
+    restaurant:selected.name,
+    customer:document.getElementById("name").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    date:document.getElementById("date").value,
+    time:document.getElementById("time").value,
+    people:document.getElementById("people").value,
+    status:"pending"
+  };
+  const all=getBookings();all.unshift(b);
+  localStorage.setItem("hlalaBookings",JSON.stringify(all));
+  renderDash();
+}
+function setStatus(id,status){
+  const all=getBookings().map(b=>b.id===id?{...b,status}:b);
+  localStorage.setItem("hlalaBookings",JSON.stringify(all));
+  renderDash();
+}
+function bookingCard(b,buttons){
+  return `<div class="booking">
+    <b>${b.restaurant}</b> <span class="badge">${b.status}</span><br>
+    👤 ${b.customer} • ${b.phone}<br>
+    📅 ${b.date} at ${b.time} • ${b.people} people<br>
+    ${buttons}
+  </div>`;
+}
+function setRole(role){
+  currentRole=role;
+  ["customer","restaurant","developer"].forEach(r=>
+    document.getElementById("role-"+r).classList.toggle("active",r===role));
+  document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="restaurant");
+  renderDash();
+}
+function renderDash(){
+  const box=document.getElementById("dashContent");
+  const all=getBookings();
+  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+
+  if(currentRole==="customer"){
+    const mine=u?all.filter(b=>b.phone===u.phone||b.customer===u.name):all;
+    box.innerHTML="<h3>My Bookings</h3>"+(mine.length?
+      mine.map(b=>bookingCard(b,`
+        <button onclick="setStatus(${b.id},'late')">⏰ I'm Late</button>
+        <button class="secondary" onclick="setStatus(${b.id},'cancelled')">Cancel</button>`)).join("")
+      :"<p>No bookings yet. Book a table below and it will appear here.</p>");
+  }
+
+  if(currentRole==="restaurant"){
+    const name=document.getElementById("dashRestaurant").value;
+    const mine=all.filter(b=>b.restaurant===name);
+    box.innerHTML=`<h3>${name}: Bookings (${mine.length})</h3>`+(mine.length?
+      mine.map(b=>bookingCard(b,`
+        <button onclick="setStatus(${b.id},'confirmed')">✅ Confirm</button>
+        <button onclick="setStatus(${b.id},'arrived')">🪑 Arrived</button>
+        <button class="secondary" onclick="setStatus(${b.id},'no-show')">No-show</button>
+        <button class="secondary" onclick="setStatus(${b.id},'declined')">Decline</button>`)).join("")
+      :"<p>No bookings for this restaurant yet.</p>");
+  }
+
+  if(currentRole==="developer"){
+    box.innerHTML=`<h3>Developer Overview</h3>
+      <div class="stats">
+        <div class="stat"><b>${restaurants.length}</b>Restaurants</div>
+        <div class="stat"><b>${all.length}</b>Bookings</div>
+        <div class="stat"><b>${all.filter(b=>b.status==="no-show").length}</b>No-shows</div>
+      </div>`+(all.length?
+      all.map(b=>bookingCard(b,"")).join("")
+      :"<p>No bookings in the system yet.</p>");
+  }
+}
+document.getElementById("dashRestaurant").innerHTML=
+  restaurants.map(r=>`<option>${r.name}</option>`).join("");
+setRole("customer");
+  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+  if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));}
+  document.getElementById("themePick").value=theme;
+}
+function showUser(u){
+  document.getElementById("loggedOut").classList.add("hidden");
+  document.getElementById("loggedIn").classList.remove("hidden");
+  const age=ageFrom(u.dob);
+  document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋";
+  document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
+  setTheme(u.theme||suggestedTheme(age));
+  document.getElementById("name").value=u.name;
+  document.getElementById("phone").value=u.phone;
+  checkBirthday(u);
+}
+function signup(){
+  const u={
+    name:document.getElementById("suName").value.trim(),
+    phone:document.getElementById("suPhone").value.trim(),
+    email:document.getElementById("suEmail").value.trim().toLowerCase(),
+    dob:document.getElementById("suDob").value
+  };
+  if(!u.name||!u.phone||!u.email||!u.dob){
+    document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";
+    return;
+  }
+  u.theme=suggestedTheme(ageFrom(u.dob));
+  localStorage.setItem("hlalaUser",JSON.stringify(u));
+  showUser(u);
+}
+function login(){
+  const email=document.getElementById("suEmail").value.trim().toLowerCase();
+  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+  if(u && u.email===email) showUser(u);
+  else document.getElementById("authMsg").textContent="No account with that email on this device yet. Sign up first.";
+}
+function logout(){
+  localStorage.removeItem("hlalaUser");
+  location.reload();
+}
+function previewHoliday(kind){
+  const h=document.getElementById("holiday");
+  h.style.display="block";
+  if(kind==="christmas"){
+    h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";
+    h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";
+  }else{
+    h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";
+    h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";
+  }
+  h.scrollIntoView({behavior:"smooth"});
+}
+function checkBirthday(u){
+  const t=new Date(), b=new Date(u.dob);
+  if(t.getDate()===b.getDate() && t.getMonth()===b.getMonth()){
+    const h=document.getElementById("holiday");
+    h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
+    h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";
+  }
+}
+function autoHoliday(){
+  const t=new Date(), m=t.getMonth()+1, d=t.getDate();
+  if(m===12 && d<=26) previewHoliday("christmas");
+  else if(m===2 && d<=14) previewHoliday("valentines");
+}
+const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+if(saved) showUser(saved);
+autoHoliday();
+render();
+</script>
+</body>
+</html>
