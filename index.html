@@ -95,21 +95,24 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 .dev-contact:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .dev-copy{color:#888;font-size:12px;margin-top:16px;letter-spacing:.5px}
 
-/* ===== MODERN 3D TABLE BLOCKS ===== */
+/* ===== MODERN 3D TABLE BLOCKS + LONG PRESS ===== */
 .table-wrap{background:linear-gradient(180deg,#1a1a1a,#111);border:3px solid #111;border-radius:18px;padding:14px;margin:12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
 .table-wrap h3{margin:0 0 4px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;color:#fff}
 .table-wrap p{margin:0 0 10px;font-size:13px;color:#ddd}
 .tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0;perspective:800px}
-.tbl{position:relative;border:0;border-radius:16px;padding:14px 6px 12px;cursor:pointer;color:#111;background:linear-gradient(180deg,#ffffff,#e8e8e8);box-shadow:0 8px 0 #bdbdbd,0 14px 22px rgba(0,0,0,.35),inset 0 2px 0 #fff,inset 0 -6px 10px rgba(0,0,0,.08);transform:translateY(0) rotateX(4deg);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;overflow:hidden}
-.tbl:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#ff2e88,#ffc72c,#00e676);opacity:.9}
+.tbl{position:relative;border:0;border-radius:16px;padding:14px 6px 12px;cursor:pointer;color:#111;background:linear-gradient(180deg,#ffffff,#e8e8e8);box-shadow:0 8px 0 #bdbdbd,0 14px 22px rgba(0,0,0,.35),inset 0 2px 0 #fff,inset 0 -6px 10px rgba(0,0,0,.08);transform:translateY(0) rotateX(4deg);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;overflow:hidden;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.tbl:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#ff2e88,#ffc72c,#00e676);opacity:.9;z-index:2}
 .tbl .t-icon{font-size:24px;line-height:1;display:block;margin:4px 0 2px}
 .tbl .t-code{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;line-height:1;display:block}
 .tbl small{font-weight:800;font-size:11px;line-height:1.4;display:block;color:#444}
 .tbl .t-dot{width:10px;height:10px;border-radius:50%;background:#00e676;display:inline-block;margin-top:6px;box-shadow:0 0 0 3px #d6ffd9}
-.tbl:hover{transform:translateY(-4px) rotateX(2deg) scale(1.02);box-shadow:0 12px 0 #bdbdbd,0 20px 28px rgba(0,0,0,.4),inset 0 2px 0 #fff;filter:brightness(1.03)}
-.tbl:active{transform:translateY(3px);box-shadow:0 4px 0 #bdbdbd,0 8px 14px rgba(0,0,0,.3)}
+.tbl .hold-bar{position:absolute;left:0;bottom:0;height:6px;width:0%;background:linear-gradient(90deg,#ff2e88,#ffc72c,#00e676);z-index:3}
+.tbl.pressing{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 0 #bdbdbd,0 20px 28px rgba(0,0,0,.4)}
+.tbl.pressing .hold-bar{animation:holdFill .5s linear forwards}
+@keyframes holdFill{from{width:0%}to{width:100%}}
+.tbl:hover{transform:translateY(-2px) rotateX(2deg) scale(1.01)}
 .tbl.picked{background:linear-gradient(180deg,#fff59d,#ffc72c);box-shadow:0 8px 0 #c49000,0 16px 26px rgba(255,199,44,.45),0 0 0 3px #2e7d32,inset 0 2px 0 #fff;transform:translateY(-5px) scale(1.03)}
-.tbl.picked:after{content:"✓";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#2e7d32;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tbl.picked:after{content:"✓";position:absolute;top:10px;right:8px;width:22px;height:22px;border-radius:50%;background:#2e7d32;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:4}
 .tbl.picked .t-dot{background:#2e7d32;box-shadow:0 0 0 3px #e8f5e9}
 .tbl:disabled{cursor:not-allowed;transform:translateY(4px);box-shadow:0 2px 0 #ccc,0 4px 10px rgba(0,0,0,.2);filter:grayscale(.6) brightness(.92)}
 .tbl:disabled .t-dot{background:#999;box-shadow:0 0 0 3px #eee}
@@ -181,16 +184,16 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 
 <div class="table-wrap">
 <h3>🗺️ CHOOSE YOUR TABLE</h3>
-<p>Tap a 3D table block — it lifts up when you pick it.</p>
+<p>👆 Press and HOLD a table for 0.5 sec to select it. A short tap will not select.</p>
 <div class="tables">
-<button type="button" class="tbl" onclick="selectTable(this,'T1 · Window · 2 seats')"><span class="t-icon">🪟</span><span class="t-code">T1</span><small>Window<br>2 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T2 · Window · 2 seats')"><span class="t-icon">🪟</span><span class="t-code">T2</span><small>Window<br>2 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T3 · Main · 4 seats')"><span class="t-icon">🍽️</span><span class="t-code">T3</span><small>Main<br>4 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T4 · Main · 4 seats')"><span class="t-icon">🍽️</span><span class="t-code">T4</span><small>Main<br>4 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T5 · Booth · 4 seats')"><span class="t-icon">🛋️</span><span class="t-code">T5</span><small>Booth<br>4 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T6 · Booth · 6 seats')"><span class="t-icon">🛋️</span><span class="t-code">T6</span><small>Booth<br>6 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T7 · Patio · 6 seats')"><span class="t-icon">🌿</span><span class="t-code">T7</span><small>Patio<br>6 seats</small><span class="t-dot"></span></button>
-<button type="button" class="tbl" onclick="selectTable(this,'T8 · Patio · 8 seats')"><span class="t-icon">🌿</span><span class="t-code">T8</span><small>Patio<br>8 seats</small><span class="t-dot"></span></button>
+<button type="button" class="tbl" data-table="T1 · Window · 2 seats"><span class="t-icon">🪟</span><span class="t-code">T1</span><small>Window<br>2 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T2 · Window · 2 seats"><span class="t-icon">🪟</span><span class="t-code">T2</span><small>Window<br>2 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T3 · Main · 4 seats"><span class="t-icon">🍽️</span><span class="t-code">T3</span><small>Main<br>4 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T4 · Main · 4 seats"><span class="t-icon">🍽️</span><span class="t-code">T4</span><small>Main<br>4 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T5 · Booth · 4 seats"><span class="t-icon">🛋️</span><span class="t-code">T5</span><small>Booth<br>4 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T6 · Booth · 6 seats"><span class="t-icon">🛋️</span><span class="t-code">T6</span><small>Booth<br>6 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T7 · Patio · 6 seats"><span class="t-icon">🌿</span><span class="t-code">T7</span><small>Patio<br>6 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
+<button type="button" class="tbl" data-table="T8 · Patio · 8 seats"><span class="t-icon">🌿</span><span class="t-code">T8</span><small>Patio<br>8 seats</small><span class="t-dot"></span><span class="hold-bar"></span></button>
 </div>
 <p id="tableChosen">No table selected yet</p>
 </div>
@@ -261,6 +264,37 @@ btn.classList.add("picked"); selectedTable=label;
 const el=document.getElementById("tableChosen");
 el.textContent="✅ Selected: "+label; el.classList.add("picked");
 }
+/* LONG PRESS - 500ms to select */
+let holdTimer=null; let holdFired=false; let holdBtn=null;
+function initLongPress(){
+document.querySelectorAll(".tbl").forEach(btn=>{
+btn.addEventListener("contextmenu",e=>e.preventDefault());
+btn.addEventListener("pointerdown",e=>{
+if(btn.disabled) return;
+holdFired=false; holdBtn=btn;
+btn.classList.add("pressing");
+holdTimer=setTimeout(()=>{
+holdFired=true;
+btn.classList.remove("pressing");
+selectTable(btn, btn.dataset.table);
+if(navigator.vibrate) navigator.vibrate(30);
+},500);
+});
+function cancelHold(showHint){
+clearTimeout(holdTimer);
+if(holdBtn) holdBtn.classList.remove("pressing");
+if(!holdFired && holdBtn && showHint){
+const label=holdBtn.dataset.table;
+const el=document.getElementById("tableChosen");
+if(el && !selectedTable){ el.textContent="👆 Hold "+label.split(" · ")[0]+" to select it"; }
+}
+holdBtn=null;
+}
+btn.addEventListener("pointerup",()=>cancelHold(true));
+btn.addEventListener("pointerleave",()=>cancelHold(false));
+btn.addEventListener("pointercancel",()=>cancelHold(false));
+});
+}
 function updateTableLayout(){
 const n=parseInt(document.getElementById("people").value);
 const grid=document.querySelector(".tables"); const msg=document.getElementById("tableChosen");
@@ -305,7 +339,7 @@ const myPhone=document.getElementById("phone").value.trim();
 const date=document.getElementById("date").value; const time=document.getElementById("time").value; const people=document.getElementById("people").value;
 if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
 if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
-if(parseInt(people)<=6 && !selectedTable){alert("Please choose a table");return;}
+if(parseInt(people)<=6 && !selectedTable){alert("Please hold a table to select it");return;}
 const tableText=selectedTable||("Large party ("+people+") - restaurant to arrange");
 const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ATable: ${tableText}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
 try{ saveBooking(); }catch(e){ console.log("Save failed:", e); }
@@ -410,6 +444,7 @@ if(dEl){const now=new Date(); dEl.min=`${now.getFullYear()}-${String(now.getMont
 const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null");
 if(saved) showUser(saved);
 autoHoliday();
+initLongPress();
 render();
 </script>
 </body>
