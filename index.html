@@ -21,28 +21,11 @@ input,select{width:100%;padding:14px;margin:7px 0;border:2px solid #222;border-r
 input:focus,select:focus{border-color:#ff2e88;box-shadow:0 0 0 3px rgba(255,46,136,.25)}
 label{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
 .card{background:#fff;color:#222;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #111;position:relative}
+.tag{display:inline-block;background:#111;color:#fff;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800}
 button{width:100%;background:#111;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;letter-spacing:.3px;box-shadow:4px 4px 0 #ff2e88}
 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .hidden{display:none}
 #deposit{background:#fff3e0;padding:13px;border-radius:12px;font-weight:bold;color:#111;border:2px dashed #e65100}
-
-/* TABLE LAYOUT */
-.table-layout{background:#111;border-radius:16px;padding:14px;margin:12px 0;color:#fff}
-.table-layout h3{margin:0 0 4px;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:22px}
-.table-layout p{margin:0 0 10px;font-size:13px;color:#ddd}
-.table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.table-btn{background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #ff2e88}
-.table-btn b{font-family:'Anton',sans-serif;font-size:22px;display:block}
-.table-btn small{font-weight:800;font-size:12px}
-.table-btn.selected{background:#ffc72c;border-color:#111;box-shadow:4px 4px 0 #ff2e88;transform:scale(1.03)}
-.table-btn.disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-.table-btn.taken{background:#ddd;cursor:not-allowed;box-shadow:none}
-#selectedTableText{background:#ffc72c;color:#111;border-radius:10px;padding:10px;font-weight:900;text-align:center;margin-top:10px}
-.table-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800}
-.table-legend span{background:#fff;color:#111;padding:5px 9px;border-radius:999px}
-.table-legend span:nth-child(2){background:#ffc72c}
-.table-legend span:nth-child(3){background:#ddd}
-
 .themed{border-radius:20px;padding:0;overflow:hidden;border:3px solid #111;box-shadow:0 12px 30px rgba(0,0,0,.5);background:#fff}
 .themed .t-top{background:var(--top);color:white;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
 .themed .t-top span:last-child{background:var(--accent);color:var(--btnText);padding:5px 10px;border-radius:999px;border:2px solid #111}
@@ -71,6 +54,7 @@ button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 #holiday{display:none;padding:16px;border-radius:18px;margin:14px 0;text-align:center;font-weight:900;font-size:18px;border:3px solid #111}
 body[data-theme="young"]{background:#0f0f14;color:#fff}
 body[data-theme="young"] header{background:linear-gradient(135deg,#ff2e88,#7c3aed)}
+body[data-theme="normal"]{background:#0e0e0e;color:#fff}
 body[data-theme="classic"]{background:#f3e9d2;color:#3b2a1a}
 body[data-theme="classic"] header{background:#4a2c17}
 body[data-theme="easy"]{background:#fff;color:#000;font-size:20px}
@@ -110,6 +94,37 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 .dev-contact{margin:16px auto 0;display:inline-block;background:#ffc72c;color:#111;font-weight:900;padding:12px 18px;border-radius:999px;border:3px solid #111;text-decoration:none;box-shadow:4px 4px 0 #ff2e88}
 .dev-contact:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .dev-copy{color:#888;font-size:12px;margin-top:16px;letter-spacing:.5px}
+/* Table layout */
+.table-layout{background:#111;border-radius:16px;padding:14px;margin:12px 0;color:#fff}
+.table-layout h3{margin:0 0 4px;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:22px}
+.table-layout p{margin:0 0 10px;font-size:13px;color:#ddd}
+.floorplan{background:#f5f0e6;color:#111;border-radius:14px;padding:12px;border:3px solid #fff}
+.floor-top{display:flex;gap:8px;margin-bottom:10px}
+.floor-room{flex:1;background:#e8e0d0;border:2px dashed #111;border-radius:10px;padding:10px;text-align:center;font-weight:900;font-size:12px}
+.floor-room small{display:block;font-weight:700;color:#555;font-size:11px}
+.floor-middle{display:flex;gap:8px}
+.floor-main{flex:1}
+.floor-bar{width:78px;background:#2b1a12;color:#fff;border-radius:10px;padding:10px 6px;text-align:center;font-weight:900;font-size:12px}
+.floor-bar small{display:block;font-weight:700;color:#ffc72c;font-size:11px}
+.zone-title{font-family:'Anton',sans-serif;font-size:16px;letter-spacing:1px;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.zone-title span:last-child{font-family:'Inter',sans-serif;font-size:11px;background:#111;color:#fff;padding:4px 8px;border-radius:999px}
+.table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.table-btn{background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #ff2e88;min-height:92px;display:flex;flex-direction:column;justify-content:center}
+.table-btn b{font-family:'Anton',sans-serif;font-size:20px;display:block;line-height:1}
+.table-btn small{font-weight:800;font-size:11px;line-height:1.3}
+.table-btn.selected{background:#ffc72c;transform:scale(1.03)}
+.table-btn.disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.table-btn.taken{background:#ddd;cursor:not-allowed;box-shadow:none;text-decoration:line-through}
+.table-btn.round{border-radius:999px}
+.floor-bottom{display:flex;gap:8px;margin-top:12px}
+.entrance{flex:1;background:#00e676;border:3px solid #111;border-radius:10px;padding:10px;text-align:center;font-weight:900}
+.toilets{flex:1;background:#b3e5fc;border:3px solid #111;border-radius:10px;padding:10px;text-align:center;font-weight:900}
+.entrance small,.toilets small{display:block;font-weight:700;font-size:11px}
+#selectedTableText{background:#ffc72c;color:#111;border-radius:10px;padding:10px;font-weight:900;text-align:center;margin-top:10px}
+#selectedTableDetail{background:#fff;color:#111;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;margin-top:8px}
+.table-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11px;font-weight:800}
+.table-legend span{background:#fff;color:#111;padding:5px 9px;border-radius:999px}
+#msg{font-weight:800;color:#b00020}
 </style>
 </head>
 <body>
@@ -119,11 +134,9 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <p>Book a table at local spots Dineplan forgot</p>
 <div class="street-sub">Hlala App • By YGDT • Young Generation Development Team • Vaal</div>
 </header>
-
 <div class="wrap">
 <div class="sticker-bar"><span>🔥 HOT SPOTS</span><span>📍 VAAL MALL</span><span>✦ FRESH DROPS</span><span>🍕 PIZZA • 🥩 STEAK • 🍔 BURGERS</span></div>
 <div id="holiday"></div>
-
 <div id="authCard">
 <div id="loggedOut">
 <h2>👋 JOIN HLALA</h2>
@@ -133,7 +146,7 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <input id="suEmail" type="email" placeholder="Email">
 <label>Your date of birth</label>
 <input id="suDob" type="date">
-<p style="font-size:13px;color:#666">Prototype only — no real password / account system yet.</p>
+<input id="suPass" type="password" placeholder="Create password (prototype only, don't use your real one)">
 <div class="row"><button onclick="signup()">Sign up</button><button class="secondary" onclick="login()">Log in</button></div>
 <p id="authMsg"></p>
 </div>
@@ -150,7 +163,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <button class="secondary" style="margin-top:8px" onclick="logout()">Log out</button>
 </div>
 </div>
-
 <div id="dash">
 <h2>📊 DASHBOARD</h2>
 <p>Prototype switcher. In the real app, your login decides this automatically.</p>
@@ -162,10 +174,8 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <select id="dashRestaurant" class="hidden" onchange="renderDash()"></select>
 <div id="dashContent"></div>
 </div>
-
 <input id="search" placeholder="Search restaurant or area, e.g. Sebokeng" oninput="render()">
 <div id="list"></div>
-
 <div id="booking" class="card hidden">
 <h2 id="bookTitle" style="font-family:'Anton',sans-serif;font-size:30px;margin:0"></h2>
 <input id="name" placeholder="Your name">
@@ -175,17 +185,18 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <label>How many people?</label>
 <select id="people" onchange="updateDeposit();renderTables()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select>
 <p id="deposit"></p>
-
-<!-- TABLE LAYOUT START -->
 <div class="table-layout">
-<h3>🪑 PICK YOUR TABLE</h3>
-<p>Tap a table. Grey = too small for your party.</p>
-<div class="table-grid" id="tableGrid"></div>
-<div class="table-legend"><span>⬜ Available</span><span>🟨 Selected</span><span>⬛ Too small</span></div>
-<div id="selectedTableText">No table selected yet</div>
+<h3>🗺️ RESTAURANT FLOOR PLAN</h3>
+<p>Tap a table to pick it.</p>
+<div class="floorplan">
+<div class="floor-top"><div class="floor-room">🍳 KITCHEN<small>Staff only</small></div><div class="floor-room">🧾 COUNTER / TILL<small>Pay here</small></div></div>
+<div class="floor-middle"><div class="floor-main" id="floorMain"></div><div class="floor-bar">🍹<br>BAR<small>Drinks<br>•<br>High<br>Chairs</small></div></div>
+<div class="floor-bottom"><div class="entrance">🚪 ENTRANCE<small>Come in here</small></div><div class="toilets">🚻 TOILETS<small>At the back</small></div></div>
 </div>
-<!-- TABLE LAYOUT END -->
-
+<div class="table-legend"><span>⬜ Available</span><span>🟨 Selected</span><span>⬛ Too small</span><span>❌ Taken</span></div>
+<div id="selectedTableText">No table selected yet</div>
+<div id="selectedTableDetail" class="hidden"></div>
+</div>
 <div class="confirmbox"><b>✅ Confirm 1 Hour Before:</b><br>- The restaurant will message you <b>1 hour before</b> your booking.<br>- Reply <b>YES</b> = you are still coming, table is locked for you.<br>- Reply <b>LATE</b> = you are running late, table held up to <b>30 minutes</b> after your booking time.<br>- Reply <b>CANCEL</b> = booking cancelled, deposit refunded.<br>- <b>No reply = table is released</b> to walk-in customers, but your <b>deposit is refunded</b>.<br>- ⚠️ if you reply <b>YES</b> and then don't show up, your <b>deposit is lost</b>.</div>
 <div class="noshow"><b>⚠️ No-Show Protection:</b><br>- Replied <b>YES</b>: table held for <b>20 minutes</b> after booking time.<br>- Replied <b>LATE</b>: table held for <b>30 minutes</b> after booking time.<br>- If you confirmed YES and don't arrive, deposit is <b>lost</b>.<br>- If you cancel or don't reply, deposit is <b>refunded</b>.<br>- If you arrive on time, deposit comes off your bill.</div>
 <label class="confirmcheck"><input type="checkbox" id="confirmAgree"><span>I understand: 1 hour before I must reply <b>YES</b> (coming), <b>LATE</b> (running late) or <b>CANCEL</b>. No reply = table released, deposit refunded. If I reply YES and don't show up, my deposit is lost.</span></label>
@@ -193,7 +204,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <p id="msg"></p>
 </div>
 </div>
-
 <footer>
 <div class="ygdt-big">YGDT<span>.</span></div>
 <div class="ygdt-full">Young Generation Development Team</div>
@@ -208,7 +218,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <a class="dev-contact" href="tel:0843480889">📞 084 348 0889 &nbsp;•&nbsp; Call / WhatsApp YGDT</a>
 <div class="dev-copy">© 2026 YGDT — Young Generation Development Team • Hlala App • Book a table at local spots Dineplan forgot • Sebokeng • Vanderbijlpark • Vaal</div>
 </footer>
-
 <script>
 const restaurants=[
 {name:"Panarottis Vaal Mall",area:"Vanderbijlpark",type:"Italian • Pizza • Pasta • Family",address:"Shop 36, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911",phone:"+27169312009",whatsapp:null,lat:-26.70904232,lng:27.82346539,theme:{bg:"#fdf6e9",text:"#222",top:"#0b3d2e",accent:"#cd212a",btnText:"white",badge:"Since 1990 • Big On Family",slogan:"BIG ON FAMILY, BIG ON PIZZA — prepared the same way they do in Italy.",tags:"🍕 Wood-Fired Pizza|🍝 Pasta Amore|🥗 Mediterranean|👨‍👩‍👧 Famiglia",img:"https://www.panarottis.com/_ipx/w_3072&f_png/img/home/pasta.png",site:"https://www.panarottis.com/za/",gallery:["https://spurcorporation.com/wp-content/uploads/2023/03/15617P-Spur-Corp-Website-Images-FA3.jpg","https://www.panarottis.com/_ipx/w_2048&f_png/img/home/home_pasta.png","https://www.panarottis.com/_ipx/w_3072&f_png/img/home/pasta.png"]}},
@@ -225,73 +234,59 @@ const restaurants=[
 let selected=null;
 let currentRole="customer";
 let selectedTable=null;
-
-// TABLE LAYOUT DATA - same layout for all restaurants in prototype
-// Change seats per restaurant later if you want
-const TABLE_LAYOUT=[
-{id:"T1",seats:2,label:"Window"},
-{id:"T2",seats:2,label:"Window"},
-{id:"T3",seats:4,label:"Centre"},
-{id:"T4",seats:4,label:"Centre"},
-{id:"T5",seats:4,label:"Corner"},
-{id:"T6",seats:6,label:"Family"},
-{id:"T7",seats:6,label:"Family"},
-{id:"T8",seats:8,label:"Big Table"},
-{id:"T9",seats:10,label:"Party"}
+const TABLE_ZONES=[
+{zone:"🪟 WINDOW SIDE",note:"Quiet • View",tables:[{id:"T1",seats:2,shape:"round",vibe:"Quiet • Date night",taken:false},{id:"T2",seats:2,shape:"round",vibe:"Quiet • Date night",taken:true},{id:"T3",seats:4,shape:"square",vibe:"Family • Near window",taken:false}]},
+{zone:"🛋️ INSIDE • MAIN FLOOR",note:"Centre",tables:[{id:"T4",seats:4,shape:"square",vibe:"Centre • Easy to find",taken:false},{id:"T5",seats:4,shape:"square",vibe:"Centre • Near bar",taken:false},{id:"T6",seats:6,shape:"long",vibe:"Family • Big table",taken:true}]},
+{zone:"🌿 OUTSIDE / PATIO",note:"Fresh air",tables:[{id:"T7",seats:4,shape:"square",vibe:"Outside • Fresh air",taken:false},{id:"T8",seats:6,shape:"long",vibe:"Outside • Braai vibe",taken:false}]},
+{zone:"⭐ VIP / FAMILY CORNER",note:"Private • Birthdays",tables:[{id:"T9",seats:8,shape:"long",vibe:"VIP • Birthday",taken:false},{id:"T10",seats:10,shape:"long",vibe:"VIP • Big party",taken:false}]}
 ];
-
+const ALL_TABLES=TABLE_ZONES.flatMap(z=>z.tables.map(t=>({...t,zone:z.zone})));
+function shapeIcon(s){return s==="round"?"●":s==="long"?"▬":"■";}
 function renderTables(){
-const grid=document.getElementById("tableGrid");
-if(!grid) return;
+const wrap=document.getElementById("floorMain"); if(!wrap) return;
 const people=Number(document.getElementById("people").value||2);
-grid.innerHTML=TABLE_LAYOUT.map(t=>{
-const tooSmall=t.seats<people;
-const isSel=selectedTable&&selectedTable.id===t.id;
-return `<div class="table-btn ${isSel?'selected':''} ${tooSmall?'disabled':''}" onclick="selectTable('${t.id}')"><b>${t.id}</b><small>${t.seats} seats • ${t.label}</small><br><small>${tooSmall?'Too small':'Tap to pick'}</small></div>`;
+if(selectedTable && (selectedTable.seats<people || selectedTable.taken)) selectedTable=null;
+wrap.innerHTML=TABLE_ZONES.map(z=>{
+const cards=z.tables.map(t=>{
+const tooSmall=t.seats<people; const isSel=selectedTable&&selectedTable.id===t.id;
+let cls="table-btn"; if(t.shape==="round") cls+=" round"; if(t.taken) cls+=" taken"; else if(tooSmall) cls+=" disabled"; if(isSel) cls+=" selected";
+let status=t.taken?"❌ TAKEN":tooSmall?"Too small":"Tap to pick";
+return `<div class="${cls}" onclick="selectTable('${t.id}')"><b>${t.id}</b><div>${shapeIcon(t.shape)}</div><small>${t.seats} seats • ${t.shape}</small><small>${t.vibe}</small><small>${status}</small></div>`;
 }).join("");
-document.getElementById("selectedTableText").textContent=selectedTable?`Selected: Table ${selectedTable.id} (${selectedTable.seats} seats • ${selectedTable.label})`:"No table selected yet";
+return `<div class="zone-title"><span>${z.zone}</span><span>${z.note}</span></div><div class="table-grid">${cards}</div>`;
+}).join("");
+const detail=document.getElementById("selectedTableDetail");
+if(selectedTable){document.getElementById("selectedTableText").textContent=`✅ Selected: Table ${selectedTable.id} (${selectedTable.seats} seats)`; detail.classList.remove("hidden"); detail.innerHTML=`<b>🪑 ${selectedTable.id} — ${selectedTable.zone}</b><br>👥 Seats: ${selectedTable.seats} • 🔲 Shape: ${selectedTable.shape}<br>✨ Vibe: ${selectedTable.vibe}`;}
+else{document.getElementById("selectedTableText").textContent="No table selected yet"; detail.classList.add("hidden"); detail.innerHTML="";}
 }
 function selectTable(id){
 const people=Number(document.getElementById("people").value||2);
-const t=TABLE_LAYOUT.find(x=>x.id===id);
-if(!t||t.seats<people){document.getElementById("msg").textContent="That table is too small for "+people+" people. Pick a bigger table.";return;}
-selectedTable=t;
-document.getElementById("msg").textContent="";
-renderTables();
+const t=ALL_TABLES.find(x=>x.id===id); if(!t) return;
+if(t.taken){document.getElementById("msg").textContent="Sorry, "+t.id+" is already taken. Pick another table.";return;}
+if(t.seats<people){document.getElementById("msg").textContent="That table is too small for "+people+" people.";return;}
+selectedTable=t; document.getElementById("msg").textContent=""; renderTables();
 }
-
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
 document.getElementById("list").innerHTML=restaurants.filter(r=>(r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q)).map((r)=>{
-const t=r.theme;
-const tags=t.tags.split("|").map(x=>`<span>${x}</span>`).join("");
+const t=r.theme; const tags=t.tags.split("|").map(x=>`<span>${x}</span>`).join("");
 const gallery=t.gallery?`<div class="gallery">${t.gallery.map(g=>`<img src="${g}" alt="${r.name} photo" loading="lazy">`).join("")}</div>`:"";
 const strip=r.name.includes("Panarottis")?`<div class="italian-strip"></div>`:"";
-return `<div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.top};--accent:${t.accent};--btnText:${t.btnText}"><div class="t-top"><span>${r.name}</span><span>★ ${t.badge}</span></div>${strip}<img class="t-hero" src="${t.img}" alt="${r.name} photo" loading="lazy"><div class="t-body"><div class="t-logo">${r.name.split(" ")[0]} <i>${r.name.split(" ").slice(1).join(" ")}</i></div><p class="t-sub">${r.type} • ${r.area}</p><div class="t-slogan">${t.slogan}</div>${gallery}<p>📍 ${r.address}</p><p>📞 ${r.phone} • 📍 ${r.lat}, ${r.lng}</p><div class="t-tags">${tags}</div><button onclick="choose(${restaurants.indexOf(r)})">Book a table at ${r.name}</button><p style="text-align:center;margin:10px 0 0"><a class="t-link" href="${t.site}" target="_blank">View on official site →</a></p></div></div>`;
+return `<div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.top};--accent:${t.accent};--btnText:${t.btnText}"><div class="t-top"><span>${r.name}</span><span>★ ${t.badge}</span></div>${strip}<img class="t-hero" src="${t.img}" alt="${r.name} photo" loading="lazy" onerror="this.style.display='none'"><div class="t-body"><div class="t-logo">${r.name.split(" ")[0]} <i>${r.name.split(" ").slice(1).join(" ")}</i></div><p class="t-sub">${r.type} • ${r.area}</p><div class="t-slogan">${t.slogan}</div>${gallery}<p>📍 ${r.address}</p><p>📞 ${r.phone}</p><div class="t-tags">${tags}</div><button onclick="choose(${restaurants.indexOf(r)})">Book a table at ${r.name}</button><p style="text-align:center;margin:10px 0 0"><a class="t-link" href="${t.site}" target="_blank">View on official site →</a></p></div></div>`;
 }).join("");
 }
 function choose(i){
-selected=restaurants[i];
-selectedTable=null;
+selected=restaurants[i]; selectedTable=null;
 document.getElementById("booking").classList.remove("hidden");
 document.getElementById("bookTitle").textContent="Book at "+selected.name;
 document.getElementById("bookBtn").textContent=selected.whatsapp?"Request booking on WhatsApp":"Call restaurant to book";
 document.getElementById("msg").textContent=selected.whatsapp?"":"This restaurant uses a landline ("+selected.phone+"), so WhatsApp is not available. Tap to call.";
 document.getElementById("confirmAgree").checked=false;
-updateDeposit();
-renderTables();
+updateDeposit(); renderTables();
 document.getElementById("booking").scrollIntoView({behavior:"smooth"});
 }
-function depositAmount(){
-const p=Number(document.getElementById("people").value);
-if(p>=10) return 250;
-if(p>=5) return 100;
-return 0;
-}
-function updateDeposit(){
-const d=depositAmount();
-document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";
-}
+function depositAmount(){const p=Number(document.getElementById("people").value); if(p>=10) return 250; if(p>=5) return 100; return 0;}
+function updateDeposit(){const d=depositAmount(); document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";}
 function book(){
 const name=document.getElementById("name").value.trim();
 const myPhone=document.getElementById("phone").value.trim();
@@ -301,12 +296,11 @@ const people=document.getElementById("people").value;
 if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
 if(!selectedTable){document.getElementById("msg").textContent="Please pick a table from the table layout first.";return;}
 if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
-const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ATable: ${selectedTable.id} (${selectedTable.seats} seats - ${selectedTable.label})%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
+const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ATable: ${selectedTable.id} (${selectedTable.seats} seats - ${selectedTable.zone} - ${selectedTable.vibe})%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm.%0APlease confirm if available. - via Hlala by YGDT`;
 saveBooking();
 if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");}
 else{window.location.href=`tel:${selected.phone}`;}
 }
-document.getElementById("date").min=new Date().toISOString().split("T")[0];
 function ageFrom(dob){const t=new Date(),b=new Date(dob);let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
 function suggestedTheme(age){if(age>=55)return "easy";if(age>=35)return "normal";return "young";}
 function setTheme(theme){
@@ -315,9 +309,9 @@ const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
 if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));}
 document.getElementById("themePick").value=theme;
 }
-function getBookings(){return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}
+function getBookings(){try{return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}catch(e){return [];}}
 function saveBooking(){
-const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,table:selectedTable?selectedTable.id:"-",status:"pending"};
+const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,table:selectedTable?selectedTable.id+" ("+selectedTable.zone+")":"-",status:"pending"};
 const all=getBookings();all.unshift(b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();
 }
 function setStatus(id,status){const all=getBookings().map(b=>b.id===id?{...b,status}:b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();}
@@ -329,8 +323,7 @@ document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="rest
 renderDash();
 }
 function renderDash(){
-const box=document.getElementById("dashContent");
-const all=getBookings();
+const box=document.getElementById("dashContent"); const all=getBookings();
 const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
 if(currentRole==="customer"){
 const mine=u?all.filter(b=>b.phone===u.phone||b.customer===u.name):all;
@@ -350,7 +343,7 @@ setRole("customer");
 function showUser(u){
 document.getElementById("loggedOut").classList.add("hidden");
 document.getElementById("loggedIn").classList.remove("hidden");
-const age=ageFrom(u.dob);
+const age=u.dob?ageFrom(u.dob):0;
 document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋";
 document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
 setTheme(u.theme||suggestedTheme(age));
@@ -359,7 +352,7 @@ document.getElementById("phone").value=u.phone;
 checkBirthday(u);
 }
 function signup(){
-const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value};
+const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value,pass:document.getElementById("suPass").value};
 if(!u.name||!u.phone||!u.email||!u.dob){document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";return;}
 u.theme=suggestedTheme(ageFrom(u.dob));
 localStorage.setItem("hlalaUser",JSON.stringify(u));
@@ -367,23 +360,23 @@ showUser(u);
 }
 function login(){
 const email=document.getElementById("suEmail").value.trim().toLowerCase();
+const pass=document.getElementById("suPass").value;
 const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-if(u&&u.email===email) showUser(u);
-else document.getElementById("authMsg").textContent="No account with that email on this device yet. Sign up first.";
+if(u&&u.email===email && (!u.pass || !pass || u.pass===pass)) showUser(u);
+else document.getElementById("authMsg").textContent="No account with that email / password on this device yet. Sign up first.";
 }
 function logout(){localStorage.removeItem("hlalaUser");location.reload();}
 function previewHoliday(kind){
-const h=document.getElementById("holiday");
-h.style.display="block";
+const h=document.getElementById("holiday"); h.style.display="block";
 if(kind==="christmas"){h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";}
 else{h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";}
 h.scrollIntoView({behavior:"smooth"});
 }
 function checkBirthday(u){
+if(!u.dob) return;
 const t=new Date(),b=new Date(u.dob);
 if(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth()){
-const h=document.getElementById("holiday");
-h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
+const h=document.getElementById("holiday"); h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
 h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";
 }
 }
@@ -392,6 +385,10 @@ const t=new Date(),m=t.getMonth()+1,d=t.getDate();
 if(m===12&&d<=26) previewHoliday("christmas");
 else if(m===2&&d<=14) previewHoliday("valentines");
 }
+try{
+const dEl=document.getElementById("date");
+if(dEl){const now=new Date(); const y=now.getFullYear(); const mo=String(now.getMonth()+1).padStart(2,"0"); const da=String(now.getDate()).padStart(2,"0"); dEl.min=`${y}-${mo}-${da}`;}
+}catch(e){}
 const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null");
 if(saved) showUser(saved);
 autoHoliday();
