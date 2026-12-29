@@ -21,7 +21,6 @@ input,select{width:100%;padding:14px;margin:7px 0;border:2px solid #222;border-r
 input:focus,select:focus{border-color:#ff2e88;box-shadow:0 0 0 3px rgba(255,46,136,.25)}
 label{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
 .card{background:#fff;color:#222;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #111;position:relative}
-.tag{display:inline-block;background:#111;color:#fff;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800}
 button{width:100%;background:#111;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;letter-spacing:.3px;box-shadow:4px 4px 0 #ff2e88}
 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .hidden{display:none}
@@ -77,7 +76,6 @@ body[data-theme="young"] #dash{background:#1b1b24;color:#fff}
 .sticker-bar span:nth-child(2){background:#ffc72c;transform:rotate(1deg)}
 .sticker-bar span:nth-child(3){background:#00e676;transform:rotate(-1deg)}
 .sticker-bar span:nth-child(4){background:#fff;transform:rotate(2deg)}
-/* FOOTER - YGDT */
 footer{background:#111;border-top:6px solid #ffc72c;padding:28px 16px 34px;text-align:center;position:relative;overflow:hidden}
 footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position:absolute;top:8px;left:0;right:0;font-family:'Anton',sans-serif;font-size:11px;letter-spacing:3px;color:#666;white-space:nowrap}
 .ygdt-big{font-family:'Anton',sans-serif;font-size:52px;letter-spacing:3px;margin:14px 0 0;line-height:1}
@@ -103,9 +101,11 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <p>Book a table at local spots Dineplan forgot</p>
 <div class="street-sub">Hlala App • By YGDT • Young Generation Development Team • Vaal</div>
 </header>
+
 <div class="wrap">
 <div class="sticker-bar"><span>🔥 HOT SPOTS</span><span>📍 VAAL MALL</span><span>✦ FRESH DROPS</span><span>🍕 PIZZA • 🥩 STEAK • 🍔 BURGERS</span></div>
 <div id="holiday"></div>
+
 <div id="authCard">
 <div id="loggedOut">
 <h2>👋 JOIN HLALA</h2>
@@ -115,7 +115,7 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <input id="suEmail" type="email" placeholder="Email">
 <label>Your date of birth</label>
 <input id="suDob" type="date">
-<input id="suPass" type="password" placeholder="Create password (prototype only, don't use your real one)">
+<p style="font-size:13px;color:#666">Prototype only — no real password / account system yet.</p>
 <div class="row"><button onclick="signup()">Sign up</button><button class="secondary" onclick="login()">Log in</button></div>
 <p id="authMsg"></p>
 </div>
@@ -132,6 +132,7 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <button class="secondary" style="margin-top:8px" onclick="logout()">Log out</button>
 </div>
 </div>
+
 <div id="dash">
 <h2>📊 DASHBOARD</h2>
 <p>Prototype switcher. In the real app, your login decides this automatically.</p>
@@ -143,8 +144,10 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <select id="dashRestaurant" class="hidden" onchange="renderDash()"></select>
 <div id="dashContent"></div>
 </div>
+
 <input id="search" placeholder="Search restaurant or area, e.g. Sebokeng" oninput="render()">
 <div id="list"></div>
+
 <div id="booking" class="card hidden">
 <h2 id="bookTitle" style="font-family:'Anton',sans-serif;font-size:30px;margin:0"></h2>
 <input id="name" placeholder="Your name">
@@ -162,7 +165,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 </div>
 </div>
 
-<!-- YGDT FOOTER -->
 <footer>
 <div class="ygdt-big">YGDT<span>.</span></div>
 <div class="ygdt-full">Young Generation Development Team</div>
@@ -194,133 +196,133 @@ const restaurants=[
 let selected=null;
 let currentRole="customer";
 function render(){
-  const q=document.getElementById("search").value.toLowerCase();
-  document.getElementById("list").innerHTML=restaurants.filter(r=>(r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q)).map((r)=>{
-    const t=r.theme;
-    const tags=t.tags.split("|").map(x=>`<span>${x}</span>`).join("");
-    const gallery=t.gallery?`<div class="gallery">${t.gallery.map(g=>`<img src="${g}" alt="${r.name} photo" loading="lazy">`).join("")}</div>`:"";
-    const strip=r.name.includes("Panarottis")?`<div class="italian-strip"></div>`:"";
-    return `<div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.top};--accent:${t.accent};--btnText:${t.btnText}"><div class="t-top"><span>${r.name}</span><span>★ ${t.badge}</span></div>${strip}<img class="t-hero" src="${t.img}" alt="${r.name} photo" loading="lazy"><div class="t-body"><div class="t-logo">${r.name.split(" ")[0]} <i>${r.name.split(" ").slice(1).join(" ")}</i></div><p class="t-sub">${r.type} • ${r.area}</p><div class="t-slogan">${t.slogan}</div>${gallery}<p>📍 ${r.address}</p><p>📞 ${r.phone} • 📍 ${r.lat}, ${r.lng}</p><div class="t-tags">${tags}</div><button onclick="choose(${restaurants.indexOf(r)})">Book a table at ${r.name}</button><p style="text-align:center;margin:10px 0 0"><a class="t-link" href="${t.site}" target="_blank">View on official site →</a></p></div></div>`;
-  }).join("");
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("list").innerHTML=restaurants.filter(r=>(r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q)).map((r)=>{
+const t=r.theme;
+const tags=t.tags.split("|").map(x=>`<span>${x}</span>`).join("");
+const gallery=t.gallery?`<div class="gallery">${t.gallery.map(g=>`<img src="${g}" alt="${r.name} photo" loading="lazy">`).join("")}</div>`:"";
+const strip=r.name.includes("Panarottis")?`<div class="italian-strip"></div>`:"";
+return `<div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.top};--accent:${t.accent};--btnText:${t.btnText}"><div class="t-top"><span>${r.name}</span><span>★ ${t.badge}</span></div>${strip}<img class="t-hero" src="${t.img}" alt="${r.name} photo" loading="lazy"><div class="t-body"><div class="t-logo">${r.name.split(" ")[0]} <i>${r.name.split(" ").slice(1).join(" ")}</i></div><p class="t-sub">${r.type} • ${r.area}</p><div class="t-slogan">${t.slogan}</div>${gallery}<p>📍 ${r.address}</p><p>📞 ${r.phone} • 📍 ${r.lat}, ${r.lng}</p><div class="t-tags">${tags}</div><button onclick="choose(${restaurants.indexOf(r)})">Book a table at ${r.name}</button><p style="text-align:center;margin:10px 0 0"><a class="t-link" href="${t.site}" target="_blank">View on official site →</a></p></div></div>`;
+}).join("");
 }
 function choose(i){
-  selected=restaurants[i];
-  document.getElementById("booking").classList.remove("hidden");
-  document.getElementById("bookTitle").textContent="Book at "+selected.name;
-  document.getElementById("bookBtn").textContent=selected.whatsapp?"Request booking on WhatsApp":"Call restaurant to book";
-  document.getElementById("msg").textContent=selected.whatsapp?"":"This restaurant uses a landline ("+selected.phone+"), so WhatsApp is not available. Tap to call.";
-  document.getElementById("confirmAgree").checked=false;
-  updateDeposit();
-  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+selected=restaurants[i];
+document.getElementById("booking").classList.remove("hidden");
+document.getElementById("bookTitle").textContent="Book at "+selected.name;
+document.getElementById("bookBtn").textContent=selected.whatsapp?"Request booking on WhatsApp":"Call restaurant to book";
+document.getElementById("msg").textContent=selected.whatsapp?"":"This restaurant uses a landline ("+selected.phone+"), so WhatsApp is not available. Tap to call.";
+document.getElementById("confirmAgree").checked=false;
+updateDeposit();
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
 }
 function depositAmount(){
-  const p=Number(document.getElementById("people").value);
-  if(p>=10) return 250;
-  if(p>=5) return 100;
-  return 0;
+const p=Number(document.getElementById("people").value);
+if(p>=10) return 250;
+if(p>=5) return 100;
+return 0;
 }
 function updateDeposit(){
-  const d=depositAmount();
-  document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";
+const d=depositAmount();
+document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";
 }
 function book(){
-  const name=document.getElementById("name").value.trim();
-  const myPhone=document.getElementById("phone").value.trim();
-  const date=document.getElementById("date").value;
-  const time=document.getElementById("time").value;
-  const people=document.getElementById("people").value;
-  if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
-  if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
-  const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
-  saveBooking();
-  if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");}
-  else{window.location.href=`tel:${selected.phone}`;}
+const name=document.getElementById("name").value.trim();
+const myPhone=document.getElementById("phone").value.trim();
+const date=document.getElementById("date").value;
+const time=document.getElementById("time").value;
+const people=document.getElementById("people").value;
+if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
+if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
+const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
+saveBooking();
+if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");}
+else{window.location.href=`tel:${selected.phone}`;}
 }
 document.getElementById("date").min=new Date().toISOString().split("T")[0];
 function ageFrom(dob){const t=new Date(),b=new Date(dob);let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
 function suggestedTheme(age){if(age>=55)return "easy";if(age>=35)return "normal";return "young";}
 function setTheme(theme){
-  document.body.dataset.theme=theme;
-  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-  if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));}
-  document.getElementById("themePick").value=theme;
+document.body.dataset.theme=theme;
+const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));}
+document.getElementById("themePick").value=theme;
 }
 function getBookings(){return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}
 function saveBooking(){
-  const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,status:"pending"};
-  const all=getBookings();all.unshift(b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();
+const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,status:"pending"};
+const all=getBookings();all.unshift(b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();
 }
 function setStatus(id,status){const all=getBookings().map(b=>b.id===id?{...b,status}:b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();}
 function bookingCard(b,buttons){return `<div class="booking"><b>${b.restaurant}</b> <span class="badge">${b.status}</span><br>👤 ${b.customer} • ${b.phone}<br>📅 ${b.date} at ${b.time} • ${b.people} people<br>${buttons}</div>`;}
 function setRole(role){
-  currentRole=role;
-  ["customer","restaurant","developer"].forEach(r=>document.getElementById("role-"+r).classList.toggle("active",r===role));
-  document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="restaurant");
-  renderDash();
+currentRole=role;
+["customer","restaurant","developer"].forEach(r=>document.getElementById("role-"+r).classList.toggle("active",r===role));
+document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="restaurant");
+renderDash();
 }
 function renderDash(){
-  const box=document.getElementById("dashContent");
-  const all=getBookings();
-  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-  if(currentRole==="customer"){
-    const mine=u?all.filter(b=>b.phone===u.phone||b.customer===u.name):all;
-    box.innerHTML="<h3>My Bookings</h3>"+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'late')">⏰ I'm Late</button><button class="secondary" onclick="setStatus(${b.id},'cancelled')">Cancel</button>`)).join(""):"<p>No bookings yet. Book a table below and it will appear here.</p>");
-  }
-  if(currentRole==="restaurant"){
-    const name=document.getElementById("dashRestaurant").value;
-    const mine=all.filter(b=>b.restaurant===name);
-    box.innerHTML=`<h3>${name}: Bookings (${mine.length})</h3>`+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'confirmed')">✅ Confirm</button><button onclick="setStatus(${b.id},'arrived')">🪑 Arrived</button><button class="secondary" onclick="setStatus(${b.id},'no-show')">No-show</button><button class="secondary" onclick="setStatus(${b.id},'declined')">Decline</button>`)).join(""):"<p>No bookings for this restaurant yet.</p>");
-  }
-  if(currentRole==="developer"){
-    box.innerHTML=`<h3>Developer Overview</h3><div class="stats"><div class="stat"><b>${restaurants.length}</b>Restaurants</div><div class="stat"><b>${all.length}</b>Bookings</div><div class="stat"><b>${all.filter(b=>b.status==="no-show").length}</b>No-shows</div></div>`+(all.length?all.map(b=>bookingCard(b,"")).join(""):"<p>No bookings in the system yet.</p>");
-  }
+const box=document.getElementById("dashContent");
+const all=getBookings();
+const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+if(currentRole==="customer"){
+const mine=u?all.filter(b=>b.phone===u.phone||b.customer===u.name):all;
+box.innerHTML="<h3>My Bookings</h3>"+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'late')">⏰ I'm Late</button><button class="secondary" onclick="setStatus(${b.id},'cancelled')">Cancel</button>`)).join(""):"<p>No bookings yet. Book a table below and it will appear here.</p>");
+}
+if(currentRole==="restaurant"){
+const name=document.getElementById("dashRestaurant").value;
+const mine=all.filter(b=>b.restaurant===name);
+box.innerHTML=`<h3>${name}: Bookings (${mine.length})</h3>`+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'confirmed')">✅ Confirm</button><button onclick="setStatus(${b.id},'arrived')">🪑 Arrived</button><button class="secondary" onclick="setStatus(${b.id},'no-show')">No-show</button><button class="secondary" onclick="setStatus(${b.id},'declined')">Decline</button>`)).join(""):"<p>No bookings for this restaurant yet.</p>");
+}
+if(currentRole==="developer"){
+box.innerHTML=`<h3>Developer Overview</h3><div class="stats"><div class="stat"><b>${restaurants.length}</b>Restaurants</div><div class="stat"><b>${all.length}</b>Bookings</div><div class="stat"><b>${all.filter(b=>b.status==="no-show").length}</b>No-shows</div></div>`+(all.length?all.map(b=>bookingCard(b,"")).join(""):"<p>No bookings in the system yet.</p>");
+}
 }
 document.getElementById("dashRestaurant").innerHTML=restaurants.map(r=>`<option>${r.name}</option>`).join("");
 setRole("customer");
 function showUser(u){
-  document.getElementById("loggedOut").classList.add("hidden");
-  document.getElementById("loggedIn").classList.remove("hidden");
-  const age=ageFrom(u.dob);
-  document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋";
-  document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
-  setTheme(u.theme||suggestedTheme(age));
-  document.getElementById("name").value=u.name;
-  document.getElementById("phone").value=u.phone;
-  checkBirthday(u);
+document.getElementById("loggedOut").classList.add("hidden");
+document.getElementById("loggedIn").classList.remove("hidden");
+const age=ageFrom(u.dob);
+document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋";
+document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
+setTheme(u.theme||suggestedTheme(age));
+document.getElementById("name").value=u.name;
+document.getElementById("phone").value=u.phone;
+checkBirthday(u);
 }
 function signup(){
-  const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value};
-  if(!u.name||!u.phone||!u.email||!u.dob){document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";return;}
-  u.theme=suggestedTheme(ageFrom(u.dob));
-  localStorage.setItem("hlalaUser",JSON.stringify(u));
-  showUser(u);
+const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value};
+if(!u.name||!u.phone||!u.email||!u.dob){document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";return;}
+u.theme=suggestedTheme(ageFrom(u.dob));
+localStorage.setItem("hlalaUser",JSON.stringify(u));
+showUser(u);
 }
 function login(){
-  const email=document.getElementById("suEmail").value.trim().toLowerCase();
-  const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-  if(u&&u.email===email) showUser(u);
-  else document.getElementById("authMsg").textContent="No account with that email on this device yet. Sign up first.";
+const email=document.getElementById("suEmail").value.trim().toLowerCase();
+const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+if(u&&u.email===email) showUser(u);
+else document.getElementById("authMsg").textContent="No account with that email on this device yet. Sign up first.";
 }
 function logout(){localStorage.removeItem("hlalaUser");location.reload();}
 function previewHoliday(kind){
-  const h=document.getElementById("holiday");
-  h.style.display="block";
-  if(kind==="christmas"){h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";}
-  else{h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";}
-  h.scrollIntoView({behavior:"smooth"});
+const h=document.getElementById("holiday");
+h.style.display="block";
+if(kind==="christmas"){h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";}
+else{h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";}
+h.scrollIntoView({behavior:"smooth"});
 }
 function checkBirthday(u){
-  const t=new Date(),b=new Date(u.dob);
-  if(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth()){
-    const h=document.getElementById("holiday");
-    h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
-    h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";
-  }
+const t=new Date(),b=new Date(u.dob);
+if(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth()){
+const h=document.getElementById("holiday");
+h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
+h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";
+}
 }
 function autoHoliday(){
-  const t=new Date(),m=t.getMonth()+1,d=t.getDate();
-  if(m===12&&d<=26) previewHoliday("christmas");
-  else if(m===2&&d<=14) previewHoliday("valentines");
+const t=new Date(),m=t.getMonth()+1,d=t.getDate();
+if(m===12&&d<=26) previewHoliday("christmas");
+else if(m===2&&d<=14) previewHoliday("valentines");
 }
 const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null");
 if(saved) showUser(saved);
