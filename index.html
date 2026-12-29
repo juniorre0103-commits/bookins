@@ -21,7 +21,6 @@ input,select{width:100%;padding:14px;margin:7px 0;border:2px solid #222;border-r
 input:focus,select:focus{border-color:#ff2e88;box-shadow:0 0 0 3px rgba(255,46,136,.25)}
 label{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
 .card{background:#fff;color:#222;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #111;position:relative}
-.tag{display:inline-block;background:#111;color:#fff;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800}
 button{width:100%;background:#111;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;letter-spacing:.3px;box-shadow:4px 4px 0 #ff2e88}
 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .hidden{display:none}
@@ -94,14 +93,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 .dev-contact{margin:16px auto 0;display:inline-block;background:#ffc72c;color:#111;font-weight:900;padding:12px 18px;border-radius:999px;border:3px solid #111;text-decoration:none;box-shadow:4px 4px 0 #ff2e88}
 .dev-contact:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .dev-copy{color:#888;font-size:12px;margin-top:16px;letter-spacing:.5px}
-.settings-tabs{display:flex;gap:8px;margin:10px 0}
-.settings-tabs button{flex:1}
-.settings-tabs button.active{background:#ff2e88!important;color:#fff!important;box-shadow:4px 4px 0 #111!important}
-#settingsCard{background:#f7f7f7;border:2px solid #111;border-radius:14px;padding:14px;margin-top:10px;color:#111}
-#settingsCard h3{margin:0 0 4px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px}
-#settingsCard p{margin:0 0 10px;font-size:13px;color:#555}
-#settingsMsg{font-weight:900;min-height:20px}
-.danger{background:#fff!important;color:#c62828!important;border:2px solid #c62828!important;box-shadow:4px 4px 0 #c62828!important}
 .table-wrap{background:linear-gradient(180deg,#1a1a1a,#111);border:3px solid #111;border-radius:18px;padding:14px;margin:12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
 .table-wrap h3{margin:0 0 4px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;color:#fff}
 .table-wrap p{margin:0 0 10px;font-size:13px;color:#ddd}
@@ -126,6 +117,7 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 #tableChosen{background:#111;color:#fff;border:2px solid #ffc72c;border-radius:12px;padding:11px 12px;font-weight:900;text-align:center}
 #tableChosen.picked{background:#e8f5e9;color:#1b5e20;border-color:#2e7d32}
 #msg{font-weight:800;color:#b00020}
+.navlink{display:inline-block;background:#ffc72c;color:#111;font-weight:900;padding:12px 18px;border-radius:999px;border:3px solid #111;text-decoration:none;box-shadow:4px 4px 0 #ff2e88}
 @media(max-width:520px){.tables{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -154,11 +146,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 </div>
 <div id="loggedIn" class="hidden">
 <h2 id="welcome"></h2><p id="themeInfo"></p>
-<div class="settings-tabs">
-<button type="button" id="tab-home" class="secondary active" onclick="showAccountTab('home')">🏠 Home</button>
-<button type="button" id="tab-settings" class="secondary" onclick="showAccountTab('settings')">⚙️ Settings</button>
-</div>
-<div id="accountHome">
 <label>App style</label>
 <select id="themePick" onchange="setTheme(this.value)">
 <option value="young">Modern / Aesthetic</option>
@@ -167,33 +154,8 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <option value="easy">Easy Read (big text)</option>
 </select>
 <div class="row" style="margin-top:8px"><button class="secondary" onclick="previewHoliday('christmas')">🎄 Test Christmas</button><button class="secondary" onclick="previewHoliday('valentines')">❤️ Test Valentine's</button></div>
+<div style="margin-top:10px"><a class="navlink" href="settings.html">⚙️ Open Settings Page →</a></div>
 <button class="secondary" style="margin-top:8px" onclick="logout()">Log out</button>
-</div>
-<div id="settingsCard" class="hidden">
-<h3>⚙️ ACCOUNT SETTINGS</h3>
-<p>Change your details below, then tap Save Changes.</p>
-<label>Full name</label>
-<input id="setName" placeholder="Your name">
-<label>WhatsApp number</label>
-<input id="setPhone" placeholder="0821234567">
-<label>Email (login)</label>
-<input id="setEmail" type="email" placeholder="Email">
-<label>Date of birth</label>
-<input id="setDob" type="date">
-<hr>
-<label>Current password (only if you already have one)</label>
-<input id="setOldPass" type="password" placeholder="Current password">
-<label>New password (leave blank to keep old one)</label>
-<input id="setNewPass" type="password" placeholder="New password">
-<label>Confirm new password</label>
-<input id="setConfirmPass" type="password" placeholder="Confirm new password">
-<div class="row"><button onclick="saveSettings()">💾 Save Changes</button><button class="secondary" onclick="showAccountTab('home')">Cancel</button></div>
-<p id="settingsMsg"></p>
-<hr>
-<label>Danger zone</label>
-<button class="danger" onclick="deleteAccount()">🗑️ Delete My Account</button>
-<p style="font-size:12px">This removes your Hlala profile from this device. Your bookings history stays.</p>
-</div>
 </div>
 </div>
 <div id="dash">
@@ -270,9 +232,7 @@ const restaurants=[
 {name:"GRUBhouse Vaal Mall",area:"Vanderbijlpark",type:"Diner • Burgers • Grill",address:"Shop U3, Vaal Mall, Cnr Barrage Road, Rossini Blvd, Vanderbijlpark, 1911",phone:"+27798856481",whatsapp:"27798856481",lat:-26.70956254,lng:27.82202194,theme:{bg:"#111111",text:"#ffffff",top:"#c62828",accent:"#ff1744",btnText:"white",badge:"Retro Diner • Burgers • Grill",slogan:"Retro American diner — burgers, wings, milkshakes & cocktails.",tags:"🍔 Burgers|🍗 Wings|🥤 Milkshakes|🍹 Cocktails",img:"https://www.grubhouse.co.za/images/locations/vaal-mall.png",site:"https://www.grubhouse.co.za/"}},
 {name:"John Dory's Vaal Mall",area:"Vanderbijlpark",type:"Seafood • Sushi • Fish",address:"Shop 37, Vaal Mall, Barrage Rd, Vanderbijlpark, 1911",phone:"+27169815196",whatsapp:null,lat:-26.70928275,lng:27.82317356,theme:{bg:"#eef2ff",text:"#0a2540",top:"#0d47a1",accent:"#00acc1",btnText:"white",badge:"Fish • Grill • Sushi",slogan:"Fish, grill & sushi — fresh, sustainable seafood.",tags:"🐟 Fish|🍣 Sushi|🦐 Prawns|🦪 Oysters",img:"https://images.myguide-cdn.com/durban/companies/john-dorys-wilsons-wharf/large/john-dorys-wilsons-wharf-0-8320440.jpg",site:"https://www.johndorys.co.za/"}}
 ];
-let selected=null;
-let currentRole="customer";
-let selectedTable="";
+let selected=null; let currentRole="customer"; let selectedTable="";
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
 document.getElementById("list").innerHTML=restaurants.filter(r=>(r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q)).map((r)=>{
@@ -296,235 +256,71 @@ function depositAmount(){const p=Number(document.getElementById("people").value)
 function selectTable(btn,label){
 document.querySelectorAll(".tbl").forEach(t=>t.classList.remove("picked"));
 btn.classList.add("picked"); selectedTable=label;
-const el=document.getElementById("tableChosen");
-el.textContent="✅ Selected: "+label; el.classList.add("picked");
+const el=document.getElementById("tableChosen"); el.textContent="✅ Selected: "+label; el.classList.add("picked");
 }
 let holdTimer=null; let holdFired=false; let holdBtn=null;
 function initLongPress(){
 document.querySelectorAll(".tbl").forEach(btn=>{
 btn.addEventListener("contextmenu",e=>e.preventDefault());
-btn.addEventListener("pointerdown",e=>{
-if(btn.disabled) return;
-holdFired=false; holdBtn=btn;
-btn.classList.add("pressing");
-holdTimer=setTimeout(()=>{holdFired=true; btn.classList.remove("pressing"); selectTable(btn, btn.dataset.table); if(navigator.vibrate) navigator.vibrate(30);},500);
-});
-function cancelHold(showHint){
-clearTimeout(holdTimer);
-if(holdBtn) holdBtn.classList.remove("pressing");
-if(!holdFired && holdBtn && showHint){
-const label=holdBtn.dataset.table;
-const el=document.getElementById("tableChosen");
-if(el && !selectedTable){ el.textContent="👆 Hold "+label.split(" · ")[0]+" to select it"; }
-}
-holdBtn=null;
-}
-btn.addEventListener("pointerup",()=>cancelHold(true));
-btn.addEventListener("pointerleave",()=>cancelHold(false));
-btn.addEventListener("pointercancel",()=>cancelHold(false));
+btn.addEventListener("pointerdown",e=>{if(btn.disabled) return; holdFired=false; holdBtn=btn; btn.classList.add("pressing"); holdTimer=setTimeout(()=>{holdFired=true; btn.classList.remove("pressing"); selectTable(btn, btn.dataset.table); if(navigator.vibrate) navigator.vibrate(30);},500);});
+function cancelHold(showHint){clearTimeout(holdTimer); if(holdBtn) holdBtn.classList.remove("pressing"); if(!holdFired && holdBtn && showHint){const label=holdBtn.dataset.table; const el=document.getElementById("tableChosen"); if(el && !selectedTable){ el.textContent="👆 Hold "+label.split(" · ")[0]+" to select it"; }} holdBtn=null;}
+btn.addEventListener("pointerup",()=>cancelHold(true)); btn.addEventListener("pointerleave",()=>cancelHold(false)); btn.addEventListener("pointercancel",()=>cancelHold(false));
 });
 }
 function updateTableLayout(){
-const n=parseInt(document.getElementById("people").value);
-const grid=document.querySelector(".tables"); const msg=document.getElementById("tableChosen");
-if(!grid||!msg) return;
-if(n>=7){
-grid.style.display="none";
-selectedTable="Large party ("+n+") - restaurant to arrange";
-msg.textContent="👥 For groups of 7+, the restaurant will arrange tables together for your party."; msg.classList.remove("picked");
-}else{
-grid.style.display="grid"; selectedTable=""; msg.textContent="No table selected yet"; msg.classList.remove("picked");
-document.querySelectorAll(".tbl").forEach(t=>{
-const m=t.textContent.match(/(\d+) seats/); const seats=m?parseInt(m[1]):0; const fits=seats>=n;
-t.disabled=!fits; t.style.opacity=fits?"1":"0.35"; t.style.textDecoration="none"; t.classList.remove("picked");
-});
+const n=parseInt(document.getElementById("people").value); const grid=document.querySelector(".tables"); const msg=document.getElementById("tableChosen"); if(!grid||!msg) return;
+if(n>=7){grid.style.display="none"; selectedTable="Large party ("+n+") - restaurant to arrange"; msg.textContent="👥 For groups of 7+, the restaurant will arrange tables together for your party."; msg.classList.remove("picked");}
+else{grid.style.display="grid"; selectedTable=""; msg.textContent="No table selected yet"; msg.classList.remove("picked"); document.querySelectorAll(".tbl").forEach(t=>{const m=t.textContent.match(/(\d+) seats/); const seats=m?parseInt(m[1]):0; const fits=seats>=n; t.disabled=!fits; t.style.opacity=fits?"1":"0.35"; t.style.textDecoration="none"; t.classList.remove("picked");});}
 }
-}
-function updateDeposit(){
-const d=depositAmount();
-document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";
-}
+function updateDeposit(){const d=depositAmount(); document.getElementById("deposit").textContent=d===0?"No deposit needed for this table size.":"Deposit to confirm: R"+d+" (comes off your bill when you arrive. Cancel or don't reply 1 hour before = refunded. Reply YES then don't show up = deposit lost.)";}
 async function checkTakenTables(){
-const date=document.getElementById("date").value; const time=document.getElementById("time").value;
-if(!date||!time||!selected) return;
-updateTableLayout();
-try{
-const {data,error}=await sb.from("bookings").select("table_type").eq("restaurant",selected.name).eq("date",date).eq("time",time).neq("status","cancelled");
-if(error){console.log(error);return;}
-const taken=(data||[]).map(r=>(r.table_type||"").split(" ")[0]);
-document.querySelectorAll(".tbl").forEach(t=>{
-const mm=t.textContent.match(/T\d+/); if(!mm) return; const code=mm[0];
-if(taken.includes(code)){
-t.disabled=true; t.style.opacity="0.35"; t.style.textDecoration="line-through"; t.classList.remove("picked");
-if(selectedTable.startsWith(code)){selectedTable=""; const el=document.getElementById("tableChosen"); el.textContent="That table was just taken, please choose another"; el.classList.remove("picked");}
-}else{ t.style.textDecoration="none"; }
-});
-}catch(e){console.log("Taken check failed:",e);}
+const date=document.getElementById("date").value; const time=document.getElementById("time").value; if(!date||!time||!selected) return; updateTableLayout();
+try{const {data,error}=await sb.from("bookings").select("table_type").eq("restaurant",selected.name).eq("date",date).eq("time",time).neq("status","cancelled"); if(error){console.log(error);return;} const taken=(data||[]).map(r=>(r.table_type||"").split(" ")[0]); document.querySelectorAll(".tbl").forEach(t=>{const mm=t.textContent.match(/T\d+/); if(!mm) return; const code=mm[0]; if(taken.includes(code)){t.disabled=true; t.style.opacity="0.35"; t.style.textDecoration="line-through"; t.classList.remove("picked"); if(selectedTable.startsWith(code)){selectedTable=""; const el=document.getElementById("tableChosen"); el.textContent="That table was just taken, please choose another"; el.classList.remove("picked");}}else{ t.style.textDecoration="none"; }});}catch(e){console.log("Taken check failed:",e);}
 }
 function book(){
 if(!localStorage.getItem("hlalaUser")){alert("Please sign up or log in first"); window.scrollTo({top:0,behavior:"smooth"}); return;}
-const name=document.getElementById("name").value.trim();
-const myPhone=document.getElementById("phone").value.trim();
-const date=document.getElementById("date").value; const time=document.getElementById("time").value; const people=document.getElementById("people").value;
+const name=document.getElementById("name").value.trim(); const myPhone=document.getElementById("phone").value.trim(); const date=document.getElementById("date").value; const time=document.getElementById("time").value; const people=document.getElementById("people").value;
 if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
 if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
 if(parseInt(people)<=6 && !selectedTable){alert("Please hold a table to select it");return;}
 const tableText=selectedTable||("Large party ("+people+") - restaurant to arrange");
 const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ATable: ${tableText}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
 try{ saveBooking(); }catch(e){ console.log("Save failed:", e); }
-if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");}
-else{window.location.href=`tel:${selected.phone}`;}
+if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");} else{window.location.href=`tel:${selected.phone}`;}
 }
 function ageFrom(dob){const t=new Date(),b=new Date(dob);let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
 function suggestedTheme(age){if(age>=55) return "easy"; if(age>=35) return "normal"; return "young";}
-function setTheme(theme){
-document.body.dataset.theme=theme;
-const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));}
-document.getElementById("themePick").value=theme;
-}
+function setTheme(theme){document.body.dataset.theme=theme; const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(u){u.theme=theme;localStorage.setItem("hlalaUser",JSON.stringify(u));} document.getElementById("themePick").value=theme;}
 function getBookings(){try{return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}catch(e){return [];}}
 async function saveBooking(){
 const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,table:selectedTable||("Large party ("+document.getElementById("people").value+") - restaurant to arrange"),status:"pending"};
 const all=getBookings();all.unshift(b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();
-try{
-const {error}=await sb.from("bookings").insert({restaurant:b.restaurant,customer_name:b.customer,phone:b.phone,date:b.date,time:b.time,guests:parseInt(b.people),table_type:b.table,status:"pending",booking_code:String(b.id).slice(-6)});
-if(error){console.log("DB save failed:",error.message);}
-}catch(e){console.log("DB save failed:",e);}
+try{const {error}=await sb.from("bookings").insert({restaurant:b.restaurant,customer_name:b.customer,phone:b.phone,date:b.date,time:b.time,guests:parseInt(b.people),table_type:b.table,status:"pending",booking_code:String(b.id).slice(-6)}); if(error){console.log("DB save failed:",error.message);}}catch(e){console.log("DB save failed:",e);}
 }
 function setStatus(id,status){const all=getBookings().map(b=>b.id===id?{...b,status}:b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();}
 function bookingCard(b,buttons){return `<div class="booking"><b>${b.restaurant}</b> <span class="badge">${b.status}</span><br>👤 ${b.customer} • ${b.phone}<br>📅 ${b.date} at ${b.time} • ${b.people} people${b.table?` • 🪑 ${b.table}`:""}<br>${buttons}</div>`;}
-function setRole(role){
-currentRole=role;
-["customer","restaurant","developer"].forEach(r=>document.getElementById("role-"+r).classList.toggle("active",r===role));
-document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="restaurant");
-renderDash();
-}
+function setRole(role){currentRole=role; ["customer","restaurant","developer"].forEach(r=>document.getElementById("role-"+r).classList.toggle("active",r===role)); document.getElementById("dashRestaurant").classList.toggle("hidden",role!=="restaurant"); renderDash();}
 function renderDash(){
-const box=document.getElementById("dashContent"); const all=getBookings();
-const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-if(currentRole==="customer"){
-if(!u){box.innerHTML="<h3>My Bookings</h3><p>Log in to see your bookings.</p>";return;}
-const today=new Date().toLocaleDateString("en-CA");
-const mine=all.filter(b=>(b.phone===u.phone||b.customer===u.name)&&b.date>=today);
-box.innerHTML="<h3>My Bookings</h3>"+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'late')">⏰ I'm Late</button><button class="secondary" onclick="setStatus(${b.id},'cancelled')">Cancel</button>`)).join(""):"<p>No bookings yet. Book a table below and it will appear here.</p>");
+const box=document.getElementById("dashContent"); const all=getBookings(); const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
+if(currentRole==="customer"){if(!u){box.innerHTML="<h3>My Bookings</h3><p>Log in to see your bookings.</p>";return;} const today=new Date().toLocaleDateString("en-CA"); const mine=all.filter(b=>(b.phone===u.phone||b.customer===u.name)&&b.date>=today); box.innerHTML="<h3>My Bookings</h3>"+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'late')">⏰ I'm Late</button><button class="secondary" onclick="setStatus(${b.id},'cancelled')">Cancel</button>`)).join(""):"<p>No bookings yet. Book a table below and it will appear here.</p>");}
+if(currentRole==="restaurant"){const name=document.getElementById("dashRestaurant").value; const mine=all.filter(b=>b.restaurant===name); box.innerHTML=`<h3>${name}: Bookings (${mine.length})</h3>`+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'confirmed')">✅ Confirm</button><button onclick="setStatus(${b.id},'arrived')">🪑 Arrived</button><button class="secondary" onclick="setStatus(${b.id},'no-show')">No-show</button><button class="secondary" onclick="setStatus(${b.id},'declined')">Decline</button>`)).join(""):"<p>No bookings for this restaurant yet.</p>");}
+if(currentRole==="developer"){box.innerHTML=`<h3>Developer Overview</h3><div class="stats"><div class="stat"><b>${restaurants.length}</b>Restaurants</div><div class="stat"><b>${all.length}</b>Bookings</div><div class="stat"><b>${all.filter(b=>b.status==="no-show").length}</b>No-shows</div></div>`+(all.length?all.map(b=>bookingCard(b,"")).join(""):"<p>No bookings in the system yet.</p>");}
 }
-if(currentRole==="restaurant"){
-const name=document.getElementById("dashRestaurant").value;
-const mine=all.filter(b=>b.restaurant===name);
-box.innerHTML=`<h3>${name}: Bookings (${mine.length})</h3>`+(mine.length?mine.map(b=>bookingCard(b,`<button onclick="setStatus(${b.id},'confirmed')">✅ Confirm</button><button onclick="setStatus(${b.id},'arrived')">🪑 Arrived</button><button class="secondary" onclick="setStatus(${b.id},'no-show')">No-show</button><button class="secondary" onclick="setStatus(${b.id},'declined')">Decline</button>`)).join(""):"<p>No bookings for this restaurant yet.</p>");
-}
-if(currentRole==="developer"){
-box.innerHTML=`<h3>Developer Overview</h3><div class="stats"><div class="stat"><b>${restaurants.length}</b>Restaurants</div><div class="stat"><b>${all.length}</b>Bookings</div><div class="stat"><b>${all.filter(b=>b.status==="no-show").length}</b>No-shows</div></div>`+(all.length?all.map(b=>bookingCard(b,"")).join(""):"<p>No bookings in the system yet.</p>");
-}
-}
-document.getElementById("dashRestaurant").innerHTML=restaurants.map(r=>`<option>${r.name}</option>`).join("");
-setRole("customer");
+document.getElementById("dashRestaurant").innerHTML=restaurants.map(r=>`<option>${r.name}</option>`).join(""); setRole("customer");
 window.setRole=setRole; window.setStatus=setStatus; window.renderDash=renderDash;
-function showAccountTab(tab){
-document.getElementById("tab-home").classList.toggle("active",tab==="home");
-document.getElementById("tab-settings").classList.toggle("active",tab==="settings");
-document.getElementById("accountHome").classList.toggle("hidden",tab!=="home");
-document.getElementById("settingsCard").classList.toggle("hidden",tab!=="settings");
-if(tab==="settings") fillSettings();
-}
-function fillSettings(){
-const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(!u) return;
-document.getElementById("setName").value=u.name||"";
-document.getElementById("setPhone").value=u.phone||"";
-document.getElementById("setEmail").value=u.email||"";
-document.getElementById("setDob").value=u.dob||"";
-document.getElementById("setOldPass").value="";
-document.getElementById("setNewPass").value="";
-document.getElementById("setConfirmPass").value="";
-document.getElementById("settingsMsg").textContent="";
-}
-function saveSettings(){
-const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(!u){document.getElementById("settingsMsg").textContent="Please log in first.";return;}
-const msg=document.getElementById("settingsMsg");
-const name=document.getElementById("setName").value.trim();
-const phone=document.getElementById("setPhone").value.trim();
-const email=document.getElementById("setEmail").value.trim().toLowerCase();
-const dob=document.getElementById("setDob").value;
-const oldPass=document.getElementById("setOldPass").value;
-const newPass=document.getElementById("setNewPass").value;
-const confirmPass=document.getElementById("setConfirmPass").value;
-if(!name||!phone||!email||!dob){msg.textContent="❌ Fill in name, phone, email and date of birth.";msg.style.color="#c62828";return;}
-if(newPass || confirmPass){
-if(u.pass && oldPass!==u.pass){msg.textContent="❌ Current password is wrong.";msg.style.color="#c62828";return;}
-if(newPass.length<4){msg.textContent="❌ New password must be at least 4 characters.";msg.style.color="#c62828";return;}
-if(newPass!==confirmPass){msg.textContent="❌ New passwords do not match.";msg.style.color="#c62828";return;}
-u.pass=newPass;
-}
-u.name=name; u.phone=phone; u.email=email; u.dob=dob;
-u.theme=suggestedTheme(ageFrom(dob));
-localStorage.setItem("hlalaUser",JSON.stringify(u));
-showUser(u);
-document.getElementById("settingsMsg").textContent="✅ Saved! Your details are updated.";
-document.getElementById("settingsMsg").style.color="#2e7d32";
-document.getElementById("setOldPass").value=""; document.getElementById("setNewPass").value=""; document.getElementById("setConfirmPass").value="";
-renderDash();
-}
-function deleteAccount(){
-if(!confirm("Delete your Hlala account from this device? You will be logged out. Your bookings history stays.")) return;
-localStorage.removeItem("hlalaUser");
-location.reload();
-}
 function showUser(u){
-document.getElementById("loggedOut").classList.add("hidden");
-document.getElementById("loggedIn").classList.remove("hidden");
-const age=u.dob?ageFrom(u.dob):0;
-document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋";
-document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
-setTheme(u.theme||suggestedTheme(age));
-document.getElementById("name").value=u.name;
-document.getElementById("phone").value=u.phone;
-checkBirthday(u);
-showAccountTab("home");
+document.getElementById("loggedOut").classList.add("hidden"); document.getElementById("loggedIn").classList.remove("hidden");
+const age=u.dob?ageFrom(u.dob):0; document.getElementById("welcome").textContent="Sawubona, "+u.name.split(" ")[0]+" 👋"; document.getElementById("themeInfo").textContent="Age "+age+" • We picked a style for you, change it anytime below.";
+setTheme(u.theme||suggestedTheme(age)); document.getElementById("name").value=u.name; document.getElementById("phone").value=u.phone; checkBirthday(u);
 }
-function signup(){
-const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value,pass:document.getElementById("suPass").value};
-if(!u.name||!u.phone||!u.email||!u.dob){document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";return;}
-u.theme=suggestedTheme(ageFrom(u.dob));
-localStorage.setItem("hlalaUser",JSON.stringify(u));
-showUser(u);
-}
-function login(){
-const email=document.getElementById("suEmail").value.trim().toLowerCase();
-const pass=document.getElementById("suPass").value;
-const u=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-if(u&&u.email===email&&(!u.pass||!pass||u.pass===pass)) showUser(u);
-else document.getElementById("authMsg").textContent="No account with that email / password on this device yet. Sign up first.";
-}
+function signup(){const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value,pass:document.getElementById("suPass").value}; if(!u.name||!u.phone||!u.email||!u.dob){document.getElementById("authMsg").textContent="Fill in name, WhatsApp, email and date of birth.";return;} u.theme=suggestedTheme(ageFrom(u.dob)); localStorage.setItem("hlalaUser",JSON.stringify(u)); showUser(u);}
+function login(){const email=document.getElementById("suEmail").value.trim().toLowerCase(); const pass=document.getElementById("suPass").value; const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(u&&u.email===email&&(!u.pass||!pass||u.pass===pass)) showUser(u); else document.getElementById("authMsg").textContent="No account with that email / password on this device yet. Sign up first.";}
 function logout(){localStorage.removeItem("hlalaUser");location.reload();}
-function previewHoliday(kind){
-const h=document.getElementById("holiday"); h.style.display="block";
-if(kind==="christmas"){h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";}
-else{h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";}
-h.scrollIntoView({behavior:"smooth"});
-}
-function checkBirthday(u){
-if(!u||!u.dob) return;
-const t=new Date(),b=new Date(u.dob);
-if(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth()){
-const h=document.getElementById("holiday"); h.style.display="block";h.style.background="#ffc72c";h.style.color="#222";
-h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";
-}
-}
-function autoHoliday(){
-const t=new Date(),m=t.getMonth()+1,d=t.getDate();
-if(m===12&&d<=26) previewHoliday("christmas");
-else if(m===2&&d<=14) previewHoliday("valentines");
-}
-try{
-const dEl=document.getElementById("date");
-if(dEl){const now=new Date(); dEl.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}
-}catch(e){}
-const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null");
-if(saved) showUser(saved);
-autoHoliday();
-initLongPress();
-render();
+function previewHoliday(kind){const h=document.getElementById("holiday"); h.style.display="block"; if(kind==="christmas"){h.style.background="linear-gradient(135deg,#0b3d2e,#cd212a)";h.style.color="white";h.textContent="🎄 Merry Christmas! Book your Christmas lunch table early.";} else{h.style.background="linear-gradient(135deg,#ff2e88,#ff8fab)";h.style.color="white";h.textContent="❤️ Valentine's is coming. Book a table for two before it's full.";} h.scrollIntoView({behavior:"smooth"});}
+function checkBirthday(u){if(!u||!u.dob) return; const t=new Date(),b=new Date(u.dob); if(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth()){const h=document.getElementById("holiday"); h.style.display="block";h.style.background="#ffc72c";h.style.color="#222"; h.textContent="🎂 Happy birthday "+u.name.split(" ")[0]+"! Show this at the restaurant for your birthday treat.";}}
+function autoHoliday(){const t=new Date(),m=t.getMonth()+1,d=t.getDate(); if(m===12&&d<=26) previewHoliday("christmas"); else if(m===2&&d<=14) previewHoliday("valentines");}
+try{const dEl=document.getElementById("date"); if(dEl){const now=new Date(); dEl.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}}catch(e){}
+const saved=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(saved) showUser(saved); autoHoliday(); initLongPress(); render();
 </script>
 </body>
 </html>
