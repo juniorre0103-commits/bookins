@@ -94,8 +94,14 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 .dev-contact{margin:16px auto 0;display:inline-block;background:#ffc72c;color:#111;font-weight:900;padding:12px 18px;border-radius:999px;border:3px solid #111;text-decoration:none;box-shadow:4px 4px 0 #ff2e88}
 .dev-contact:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .dev-copy{color:#888;font-size:12px;margin-top:16px;letter-spacing:.5px}
-
-/* ===== MODERN 3D TABLE BLOCKS + LONG PRESS ===== */
+.settings-tabs{display:flex;gap:8px;margin:10px 0}
+.settings-tabs button{flex:1}
+.settings-tabs button.active{background:#ff2e88!important;color:#fff!important;box-shadow:4px 4px 0 #111!important}
+#settingsCard{background:#f7f7f7;border:2px solid #111;border-radius:14px;padding:14px;margin-top:10px;color:#111}
+#settingsCard h3{margin:0 0 4px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px}
+#settingsCard p{margin:0 0 10px;font-size:13px;color:#555}
+#settingsMsg{font-weight:900;min-height:20px}
+.danger{background:#fff!important;color:#c62828!important;border:2px solid #c62828!important;box-shadow:4px 4px 0 #c62828!important}
 .table-wrap{background:linear-gradient(180deg,#1a1a1a,#111);border:3px solid #111;border-radius:18px;padding:14px;margin:12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
 .table-wrap h3{margin:0 0 4px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;color:#fff}
 .table-wrap p{margin:0 0 10px;font-size:13px;color:#ddd}
@@ -148,6 +154,11 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 </div>
 <div id="loggedIn" class="hidden">
 <h2 id="welcome"></h2><p id="themeInfo"></p>
+<div class="settings-tabs">
+<button type="button" id="tab-home" class="secondary active" onclick="showAccountTab('home')">🏠 Home</button>
+<button type="button" id="tab-settings" class="secondary" onclick="showAccountTab('settings')">⚙️ Settings</button>
+</div>
+<div id="accountHome">
 <label>App style</label>
 <select id="themePick" onchange="setTheme(this.value)">
 <option value="young">Modern / Aesthetic</option>
@@ -157,6 +168,32 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 </select>
 <div class="row" style="margin-top:8px"><button class="secondary" onclick="previewHoliday('christmas')">🎄 Test Christmas</button><button class="secondary" onclick="previewHoliday('valentines')">❤️ Test Valentine's</button></div>
 <button class="secondary" style="margin-top:8px" onclick="logout()">Log out</button>
+</div>
+<div id="settingsCard" class="hidden">
+<h3>⚙️ ACCOUNT SETTINGS</h3>
+<p>Change your details below, then tap Save Changes.</p>
+<label>Full name</label>
+<input id="setName" placeholder="Your name">
+<label>WhatsApp number</label>
+<input id="setPhone" placeholder="0821234567">
+<label>Email (login)</label>
+<input id="setEmail" type="email" placeholder="Email">
+<label>Date of birth</label>
+<input id="setDob" type="date">
+<hr>
+<label>Current password (only if you already have one)</label>
+<input id="setOldPass" type="password" placeholder="Current password">
+<label>New password (leave blank to keep old one)</label>
+<input id="setNewPass" type="password" placeholder="New password">
+<label>Confirm new password</label>
+<input id="setConfirmPass" type="password" placeholder="Confirm new password">
+<div class="row"><button onclick="saveSettings()">💾 Save Changes</button><button class="secondary" onclick="showAccountTab('home')">Cancel</button></div>
+<p id="settingsMsg"></p>
+<hr>
+<label>Danger zone</label>
+<button class="danger" onclick="deleteAccount()">🗑️ Delete My Account</button>
+<p style="font-size:12px">This removes your Hlala profile from this device. Your bookings history stays.</p>
+</div>
 </div>
 </div>
 <div id="dash">
@@ -181,7 +218,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <label>How many people?</label>
 <select id="people" onchange="updateDeposit();updateTableLayout();checkTakenTables()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select>
 <div class="partyNote">🍽️ <b>Groups of 6 or fewer</b> can choose their own table below.<br>👥 <b>Groups of 7 or more:</b> no need to choose, the restaurant will arrange tables together for your party.</div>
-
 <div class="table-wrap">
 <h3>🗺️ CHOOSE YOUR TABLE</h3>
 <p>👆 Press and HOLD a table for 0.5 sec to select it. A short tap will not select.</p>
@@ -197,7 +233,6 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 </div>
 <p id="tableChosen">No table selected yet</p>
 </div>
-
 <p id="deposit"></p>
 <div class="confirmbox"><b>✅ Confirm 1 Hour Before:</b><br>- The restaurant will message you <b>1 hour before</b> your booking.<br>- Reply <b>YES</b> = you are still coming, table is locked for you.<br>- Reply <b>LATE</b> = you are running late, table held up to <b>30 minutes</b> after your booking time.<br>- Reply <b>CANCEL</b> = booking cancelled, deposit refunded.<br>- <b>No reply = table is released</b> to walk-in customers, but your <b>deposit is refunded</b>.<br>- ⚠️ if you reply <b>YES</b> and then don't show up, your <b>deposit is lost</b> - the restaurant kept the table for you.</div>
 <div class="noshow"><b>⚠️ No-Show Protection for the Restaurant:</b><br>- Replied <b>YES</b>: table held for <b>20 minutes</b> after your booking time.<br>- Replied <b>LATE</b>: table held for <b>30 minutes</b> after your booking time.<br>- If you confirmed YES and don't arrive, your deposit is <b>lost</b> - the restaurant keeps it for the lost table.<br>- if you cancel or don't reply to the 1-hour message, your deposit is <b>refunded</b>.<br>- if you arrive on time, your deposit comes off your bill.</div>
@@ -264,7 +299,6 @@ btn.classList.add("picked"); selectedTable=label;
 const el=document.getElementById("tableChosen");
 el.textContent="✅ Selected: "+label; el.classList.add("picked");
 }
-/* LONG PRESS - 500ms to select */
 let holdTimer=null; let holdFired=false; let holdBtn=null;
 function initLongPress(){
 document.querySelectorAll(".tbl").forEach(btn=>{
@@ -273,12 +307,7 @@ btn.addEventListener("pointerdown",e=>{
 if(btn.disabled) return;
 holdFired=false; holdBtn=btn;
 btn.classList.add("pressing");
-holdTimer=setTimeout(()=>{
-holdFired=true;
-btn.classList.remove("pressing");
-selectTable(btn, btn.dataset.table);
-if(navigator.vibrate) navigator.vibrate(30);
-},500);
+holdTimer=setTimeout(()=>{holdFired=true; btn.classList.remove("pressing"); selectTable(btn, btn.dataset.table); if(navigator.vibrate) navigator.vibrate(30);},500);
 });
 function cancelHold(showHint){
 clearTimeout(holdTimer);
@@ -392,6 +421,55 @@ box.innerHTML=`<h3>Developer Overview</h3><div class="stats"><div class="stat"><
 document.getElementById("dashRestaurant").innerHTML=restaurants.map(r=>`<option>${r.name}</option>`).join("");
 setRole("customer");
 window.setRole=setRole; window.setStatus=setStatus; window.renderDash=renderDash;
+function showAccountTab(tab){
+document.getElementById("tab-home").classList.toggle("active",tab==="home");
+document.getElementById("tab-settings").classList.toggle("active",tab==="settings");
+document.getElementById("accountHome").classList.toggle("hidden",tab!=="home");
+document.getElementById("settingsCard").classList.toggle("hidden",tab!=="settings");
+if(tab==="settings") fillSettings();
+}
+function fillSettings(){
+const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(!u) return;
+document.getElementById("setName").value=u.name||"";
+document.getElementById("setPhone").value=u.phone||"";
+document.getElementById("setEmail").value=u.email||"";
+document.getElementById("setDob").value=u.dob||"";
+document.getElementById("setOldPass").value="";
+document.getElementById("setNewPass").value="";
+document.getElementById("setConfirmPass").value="";
+document.getElementById("settingsMsg").textContent="";
+}
+function saveSettings(){
+const u=JSON.parse(localStorage.getItem("hlalaUser")||"null"); if(!u){document.getElementById("settingsMsg").textContent="Please log in first.";return;}
+const msg=document.getElementById("settingsMsg");
+const name=document.getElementById("setName").value.trim();
+const phone=document.getElementById("setPhone").value.trim();
+const email=document.getElementById("setEmail").value.trim().toLowerCase();
+const dob=document.getElementById("setDob").value;
+const oldPass=document.getElementById("setOldPass").value;
+const newPass=document.getElementById("setNewPass").value;
+const confirmPass=document.getElementById("setConfirmPass").value;
+if(!name||!phone||!email||!dob){msg.textContent="❌ Fill in name, phone, email and date of birth.";msg.style.color="#c62828";return;}
+if(newPass || confirmPass){
+if(u.pass && oldPass!==u.pass){msg.textContent="❌ Current password is wrong.";msg.style.color="#c62828";return;}
+if(newPass.length<4){msg.textContent="❌ New password must be at least 4 characters.";msg.style.color="#c62828";return;}
+if(newPass!==confirmPass){msg.textContent="❌ New passwords do not match.";msg.style.color="#c62828";return;}
+u.pass=newPass;
+}
+u.name=name; u.phone=phone; u.email=email; u.dob=dob;
+u.theme=suggestedTheme(ageFrom(dob));
+localStorage.setItem("hlalaUser",JSON.stringify(u));
+showUser(u);
+document.getElementById("settingsMsg").textContent="✅ Saved! Your details are updated.";
+document.getElementById("settingsMsg").style.color="#2e7d32";
+document.getElementById("setOldPass").value=""; document.getElementById("setNewPass").value=""; document.getElementById("setConfirmPass").value="";
+renderDash();
+}
+function deleteAccount(){
+if(!confirm("Delete your Hlala account from this device? You will be logged out. Your bookings history stays.")) return;
+localStorage.removeItem("hlalaUser");
+location.reload();
+}
 function showUser(u){
 document.getElementById("loggedOut").classList.add("hidden");
 document.getElementById("loggedIn").classList.remove("hidden");
@@ -402,6 +480,7 @@ setTheme(u.theme||suggestedTheme(age));
 document.getElementById("name").value=u.name;
 document.getElementById("phone").value=u.phone;
 checkBirthday(u);
+showAccountTab("home");
 }
 function signup(){
 const u={name:document.getElementById("suName").value.trim(),phone:document.getElementById("suPhone").value.trim(),email:document.getElementById("suEmail").value.trim().toLowerCase(),dob:document.getElementById("suDob").value,pass:document.getElementById("suPass").value};
