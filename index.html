@@ -25,6 +25,24 @@ button{width:100%;background:#111;color:white;border:0;padding:15px;border-radiu
 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ff2e88}
 .hidden{display:none}
 #deposit{background:#fff3e0;padding:13px;border-radius:12px;font-weight:bold;color:#111;border:2px dashed #e65100}
+
+/* TABLE LAYOUT */
+.table-layout{background:#111;border-radius:16px;padding:14px;margin:12px 0;color:#fff}
+.table-layout h3{margin:0 0 4px;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:22px}
+.table-layout p{margin:0 0 10px;font-size:13px;color:#ddd}
+.table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.table-btn{background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #ff2e88}
+.table-btn b{font-family:'Anton',sans-serif;font-size:22px;display:block}
+.table-btn small{font-weight:800;font-size:12px}
+.table-btn.selected{background:#ffc72c;border-color:#111;box-shadow:4px 4px 0 #ff2e88;transform:scale(1.03)}
+.table-btn.disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.table-btn.taken{background:#ddd;cursor:not-allowed;box-shadow:none}
+#selectedTableText{background:#ffc72c;color:#111;border-radius:10px;padding:10px;font-weight:900;text-align:center;margin-top:10px}
+.table-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800}
+.table-legend span{background:#fff;color:#111;padding:5px 9px;border-radius:999px}
+.table-legend span:nth-child(2){background:#ffc72c}
+.table-legend span:nth-child(3){background:#ddd}
+
 .themed{border-radius:20px;padding:0;overflow:hidden;border:3px solid #111;box-shadow:0 12px 30px rgba(0,0,0,.5);background:#fff}
 .themed .t-top{background:var(--top);color:white;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
 .themed .t-top span:last-child{background:var(--accent);color:var(--btnText);padding:5px 10px;border-radius:999px;border:2px solid #111}
@@ -155,8 +173,19 @@ footer:before{content:"YGDT • YOUNG GENERATION DEVELOPMENT TEAM • ";position
 <label>Date</label><input id="date" type="date">
 <label>Time</label><input id="time" type="time">
 <label>How many people?</label>
-<select id="people" onchange="updateDeposit()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select>
+<select id="people" onchange="updateDeposit();renderTables()"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select>
 <p id="deposit"></p>
+
+<!-- TABLE LAYOUT START -->
+<div class="table-layout">
+<h3>🪑 PICK YOUR TABLE</h3>
+<p>Tap a table. Grey = too small for your party.</p>
+<div class="table-grid" id="tableGrid"></div>
+<div class="table-legend"><span>⬜ Available</span><span>🟨 Selected</span><span>⬛ Too small</span></div>
+<div id="selectedTableText">No table selected yet</div>
+</div>
+<!-- TABLE LAYOUT END -->
+
 <div class="confirmbox"><b>✅ Confirm 1 Hour Before:</b><br>- The restaurant will message you <b>1 hour before</b> your booking.<br>- Reply <b>YES</b> = you are still coming, table is locked for you.<br>- Reply <b>LATE</b> = you are running late, table held up to <b>30 minutes</b> after your booking time.<br>- Reply <b>CANCEL</b> = booking cancelled, deposit refunded.<br>- <b>No reply = table is released</b> to walk-in customers, but your <b>deposit is refunded</b>.<br>- ⚠️ if you reply <b>YES</b> and then don't show up, your <b>deposit is lost</b>.</div>
 <div class="noshow"><b>⚠️ No-Show Protection:</b><br>- Replied <b>YES</b>: table held for <b>20 minutes</b> after booking time.<br>- Replied <b>LATE</b>: table held for <b>30 minutes</b> after booking time.<br>- If you confirmed YES and don't arrive, deposit is <b>lost</b>.<br>- If you cancel or don't reply, deposit is <b>refunded</b>.<br>- If you arrive on time, deposit comes off your bill.</div>
 <label class="confirmcheck"><input type="checkbox" id="confirmAgree"><span>I understand: 1 hour before I must reply <b>YES</b> (coming), <b>LATE</b> (running late) or <b>CANCEL</b>. No reply = table released, deposit refunded. If I reply YES and don't show up, my deposit is lost.</span></label>
@@ -195,6 +224,42 @@ const restaurants=[
 ];
 let selected=null;
 let currentRole="customer";
+let selectedTable=null;
+
+// TABLE LAYOUT DATA - same layout for all restaurants in prototype
+// Change seats per restaurant later if you want
+const TABLE_LAYOUT=[
+{id:"T1",seats:2,label:"Window"},
+{id:"T2",seats:2,label:"Window"},
+{id:"T3",seats:4,label:"Centre"},
+{id:"T4",seats:4,label:"Centre"},
+{id:"T5",seats:4,label:"Corner"},
+{id:"T6",seats:6,label:"Family"},
+{id:"T7",seats:6,label:"Family"},
+{id:"T8",seats:8,label:"Big Table"},
+{id:"T9",seats:10,label:"Party"}
+];
+
+function renderTables(){
+const grid=document.getElementById("tableGrid");
+if(!grid) return;
+const people=Number(document.getElementById("people").value||2);
+grid.innerHTML=TABLE_LAYOUT.map(t=>{
+const tooSmall=t.seats<people;
+const isSel=selectedTable&&selectedTable.id===t.id;
+return `<div class="table-btn ${isSel?'selected':''} ${tooSmall?'disabled':''}" onclick="selectTable('${t.id}')"><b>${t.id}</b><small>${t.seats} seats • ${t.label}</small><br><small>${tooSmall?'Too small':'Tap to pick'}</small></div>`;
+}).join("");
+document.getElementById("selectedTableText").textContent=selectedTable?`Selected: Table ${selectedTable.id} (${selectedTable.seats} seats • ${selectedTable.label})`:"No table selected yet";
+}
+function selectTable(id){
+const people=Number(document.getElementById("people").value||2);
+const t=TABLE_LAYOUT.find(x=>x.id===id);
+if(!t||t.seats<people){document.getElementById("msg").textContent="That table is too small for "+people+" people. Pick a bigger table.";return;}
+selectedTable=t;
+document.getElementById("msg").textContent="";
+renderTables();
+}
+
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
 document.getElementById("list").innerHTML=restaurants.filter(r=>(r.name+" "+r.area+" "+r.type+" "+r.address).toLowerCase().includes(q)).map((r)=>{
@@ -207,12 +272,14 @@ return `<div class="card themed" style="--bg:${t.bg};--text:${t.text};--top:${t.
 }
 function choose(i){
 selected=restaurants[i];
+selectedTable=null;
 document.getElementById("booking").classList.remove("hidden");
 document.getElementById("bookTitle").textContent="Book at "+selected.name;
 document.getElementById("bookBtn").textContent=selected.whatsapp?"Request booking on WhatsApp":"Call restaurant to book";
 document.getElementById("msg").textContent=selected.whatsapp?"":"This restaurant uses a landline ("+selected.phone+"), so WhatsApp is not available. Tap to call.";
 document.getElementById("confirmAgree").checked=false;
 updateDeposit();
+renderTables();
 document.getElementById("booking").scrollIntoView({behavior:"smooth"});
 }
 function depositAmount(){
@@ -232,8 +299,9 @@ const date=document.getElementById("date").value;
 const time=document.getElementById("time").value;
 const people=document.getElementById("people").value;
 if(!name||!date||!time){document.getElementById("msg").textContent="Please fill in your name, date and time.";return;}
+if(!selectedTable){document.getElementById("msg").textContent="Please pick a table from the table layout first.";return;}
 if(!document.getElementById("confirmAgree").checked){document.getElementById("msg").textContent="Please tick the box: you must reply YES 1 hour before, or your booking auto-cancels.";return;}
-const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
+const text=`Hello ${selected.name}, I would like to book a table.%0AName: ${name}%0AMy Number: ${myPhone}%0ADate: ${date}%0ATime: ${time}%0APeople: ${people}%0ATable: ${selectedTable.id} (${selectedTable.seats} seats - ${selectedTable.label})%0ADeposit:R${depositAmount()}%0A✅ CONFIRM RULE: Please message me 1 hour before. I will reply YES to confirm. If I don't reply YES, please auto-cancel my booking and give my table to walk-ins.%0ANo-Show Rule: Table held 20 mins only, then released. Deposit lost if no-show / cancel <20 mins before.%0APlease confirm if available. - via Hlala by YGDT`;
 saveBooking();
 if(selected.whatsapp){window.open(`https://wa.me/${selected.whatsapp}?text=${text}`,"_blank");}
 else{window.location.href=`tel:${selected.phone}`;}
@@ -249,11 +317,11 @@ document.getElementById("themePick").value=theme;
 }
 function getBookings(){return JSON.parse(localStorage.getItem("hlalaBookings")||"[]");}
 function saveBooking(){
-const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,status:"pending"};
+const b={id:Date.now(),restaurant:selected.name,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,people:document.getElementById("people").value,table:selectedTable?selectedTable.id:"-",status:"pending"};
 const all=getBookings();all.unshift(b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();
 }
 function setStatus(id,status){const all=getBookings().map(b=>b.id===id?{...b,status}:b);localStorage.setItem("hlalaBookings",JSON.stringify(all));renderDash();}
-function bookingCard(b,buttons){return `<div class="booking"><b>${b.restaurant}</b> <span class="badge">${b.status}</span><br>👤 ${b.customer} • ${b.phone}<br>📅 ${b.date} at ${b.time} • ${b.people} people<br>${buttons}</div>`;}
+function bookingCard(b,buttons){return `<div class="booking"><b>${b.restaurant}</b> <span class="badge">${b.status}</span><br>👤 ${b.customer} • ${b.phone}<br>📅 ${b.date} at ${b.time} • ${b.people} people • 🪑 ${b.table||"-"}<br>${buttons}</div>`;}
 function setRole(role){
 currentRole=role;
 ["customer","restaurant","developer"].forEach(r=>document.getElementById("role-"+r).classList.toggle("active",r===role));
